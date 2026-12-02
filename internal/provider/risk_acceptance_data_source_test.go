@@ -12,7 +12,7 @@ import (
 // populated by the same reflection engine, so any divergence is a mapping bug.
 func TestAccRiskAcceptanceDataSource(t *testing.T) {
 	t.Parallel()
-	t.Skip("Skipped: requires accepted_findings which needs Finding resources created outside Terraform")
+	findingId := testAccSeedRiskAcceptanceFinding(t)
 	name := fmt.Sprintf("test-%s", uniqueId())
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
@@ -20,7 +20,7 @@ func TestAccRiskAcceptanceDataSource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccRiskAcceptanceResourceConfig(name) + `
+				Config: testAccRiskAcceptanceResourceConfig(name, findingId, "security-team") + `
 data "defectdojo_risk_acceptance" "test" {
   id = defectdojo_risk_acceptance.test.id
 }
