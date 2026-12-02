@@ -15,9 +15,10 @@ This provider is built and tested against the following DefectDojo versions:
 
 | DefectDojo Version | Status | Notes |
 | ------------------ | ------ | ----- |
-| 3.4.304            | Tested | Latest tested version. API client generated from this version. |
-| 3.3.300            | Tested | The full acceptance suite passed on 2026-11-02. CI does not test this version. |
-| 3.2.300            | Tested | The full acceptance suite passed on 2026-11-02. CI does not test this version. |
+| 3.5.400            | Tested | Latest tested version. API client generated from this version. |
+| 3.4.304            | Tested | The full acceptance suite passed on 2026-12-02. CI does not test this version. |
+| 3.3.300            | Tested | The full acceptance suite passed on 2026-12-02. CI does not test this version. |
+| 3.2.300            | Tested | The full acceptance suite passed on 2026-12-02. CI does not test this version. |
 | 2.x                | Unsupported | Not supported by provider 1.0 and later. For DefectDojo 2.x (incl. the removed RBAC/credential/endpoint resources) pin provider `~> 0.5`. |
 
 CI runs the acceptance suite against the latest tested version only.

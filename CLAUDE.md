@@ -17,7 +17,7 @@ make testacc                            # Run all acceptance tests (needs live D
 TESTARGS="-run TestFunctionName" make testacc  # Run a single acceptance test
 TF_LOG="DEBUG" make testacc             # Acceptance tests with debug output
 go test ./internal/provider/ -run TestProductResource  # Run unit tests (no TF_ACC needed)
-DD_VERSION=3.4.304 make dd-up           # Start a specific DefectDojo version (3.x only; 2.x is unsupported)
+DD_VERSION=3.5.400 make dd-up           # Start a specific DefectDojo version (3.x only; 2.x is unsupported)
 DD_PORT=8081 make dd-up                 # Use another host port (default 8080); pass the same value to the other dd-* and testacc-local targets
 make dd-spec                            # Fetch OpenAPI spec from running instance
 make regen-client                       # Regenerate internal/ddclient from openapi-specs/$DD_VERSION spec

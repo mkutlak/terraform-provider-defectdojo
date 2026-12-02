@@ -1,6 +1,6 @@
 default: testacc
 
-DD_VERSION ?= 3.4.304
+DD_VERSION ?= 3.5.400
 export DD_VERSION
 
 # Host port of the local DefectDojo instance.

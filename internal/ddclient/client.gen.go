@@ -514,6 +514,7 @@ const (
 	ImportScanScanTypeDragosScan                                     ImportScanScanType = "Dragos Scan"
 	ImportScanScanTypeDurocHogScan                                   ImportScanScanType = "Duroc Hog Scan"
 	ImportScanScanTypeESLintScan                                     ImportScanScanType = "ESLint Scan"
+	ImportScanScanTypeEarlyLightScan                                 ImportScanScanType = "Early Light Scan"
 	ImportScanScanTypeEdgescanScan                                   ImportScanScanType = "Edgescan Scan"
 	ImportScanScanTypeElasticSecurityCNVMConnectorsImport            ImportScanScanType = "Elastic Security:CNVM - Connectors Import"
 	ImportScanScanTypeElasticSecurityDetectionsConnectorsImport      ImportScanScanType = "Elastic Security:Detections - Connectors Import"
@@ -1015,6 +1016,8 @@ func (e ImportScanScanType) Valid() bool {
 	case ImportScanScanTypeDurocHogScan:
 		return true
 	case ImportScanScanTypeESLintScan:
+		return true
+	case ImportScanScanTypeEarlyLightScan:
 		return true
 	case ImportScanScanTypeEdgescanScan:
 		return true
@@ -1759,6 +1762,7 @@ const (
 	ImportScanRequestScanTypeDragosScan                                     ImportScanRequestScanType = "Dragos Scan"
 	ImportScanRequestScanTypeDurocHogScan                                   ImportScanRequestScanType = "Duroc Hog Scan"
 	ImportScanRequestScanTypeESLintScan                                     ImportScanRequestScanType = "ESLint Scan"
+	ImportScanRequestScanTypeEarlyLightScan                                 ImportScanRequestScanType = "Early Light Scan"
 	ImportScanRequestScanTypeEdgescanScan                                   ImportScanRequestScanType = "Edgescan Scan"
 	ImportScanRequestScanTypeElasticSecurityCNVMConnectorsImport            ImportScanRequestScanType = "Elastic Security:CNVM - Connectors Import"
 	ImportScanRequestScanTypeElasticSecurityDetectionsConnectorsImport      ImportScanRequestScanType = "Elastic Security:Detections - Connectors Import"
@@ -2260,6 +2264,8 @@ func (e ImportScanRequestScanType) Valid() bool {
 	case ImportScanRequestScanTypeDurocHogScan:
 		return true
 	case ImportScanRequestScanTypeESLintScan:
+		return true
+	case ImportScanRequestScanTypeEarlyLightScan:
 		return true
 	case ImportScanRequestScanTypeEdgescanScan:
 		return true
@@ -5272,6 +5278,7 @@ const (
 	ReImportScanScanTypeDragosScan                                     ReImportScanScanType = "Dragos Scan"
 	ReImportScanScanTypeDurocHogScan                                   ReImportScanScanType = "Duroc Hog Scan"
 	ReImportScanScanTypeESLintScan                                     ReImportScanScanType = "ESLint Scan"
+	ReImportScanScanTypeEarlyLightScan                                 ReImportScanScanType = "Early Light Scan"
 	ReImportScanScanTypeEdgescanScan                                   ReImportScanScanType = "Edgescan Scan"
 	ReImportScanScanTypeElasticSecurityCNVMConnectorsImport            ReImportScanScanType = "Elastic Security:CNVM - Connectors Import"
 	ReImportScanScanTypeElasticSecurityDetectionsConnectorsImport      ReImportScanScanType = "Elastic Security:Detections - Connectors Import"
@@ -5773,6 +5780,8 @@ func (e ReImportScanScanType) Valid() bool {
 	case ReImportScanScanTypeDurocHogScan:
 		return true
 	case ReImportScanScanTypeESLintScan:
+		return true
+	case ReImportScanScanTypeEarlyLightScan:
 		return true
 	case ReImportScanScanTypeEdgescanScan:
 		return true
@@ -6517,6 +6526,7 @@ const (
 	ReImportScanRequestScanTypeDragosScan                                     ReImportScanRequestScanType = "Dragos Scan"
 	ReImportScanRequestScanTypeDurocHogScan                                   ReImportScanRequestScanType = "Duroc Hog Scan"
 	ReImportScanRequestScanTypeESLintScan                                     ReImportScanRequestScanType = "ESLint Scan"
+	ReImportScanRequestScanTypeEarlyLightScan                                 ReImportScanRequestScanType = "Early Light Scan"
 	ReImportScanRequestScanTypeEdgescanScan                                   ReImportScanRequestScanType = "Edgescan Scan"
 	ReImportScanRequestScanTypeElasticSecurityCNVMConnectorsImport            ReImportScanRequestScanType = "Elastic Security:CNVM - Connectors Import"
 	ReImportScanRequestScanTypeElasticSecurityDetectionsConnectorsImport      ReImportScanRequestScanType = "Elastic Security:Detections - Connectors Import"
@@ -7018,6 +7028,8 @@ func (e ReImportScanRequestScanType) Valid() bool {
 	case ReImportScanRequestScanTypeDurocHogScan:
 		return true
 	case ReImportScanRequestScanTypeESLintScan:
+		return true
+	case ReImportScanRequestScanTypeEarlyLightScan:
 		return true
 	case ReImportScanRequestScanTypeEdgescanScan:
 		return true
@@ -10674,12 +10686,14 @@ type AnnouncementRequestStyle string
 
 // AppAnalysis defines model for AppAnalysis.
 type AppAnalysis struct {
-	Confidence *int       `json:"confidence,omitempty"`
-	Created    *time.Time `json:"created,omitempty"`
-	Icon       *string    `json:"icon,omitempty"`
-	Id         *int       `json:"id,omitempty"`
-	Name       string     `json:"name"`
-	Prefetch   *struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Confidence   *int                `json:"confidence,omitempty"`
+	Created      *time.Time          `json:"created,omitempty"`
+	Icon         *string             `json:"icon,omitempty"`
+	Id           *int                `json:"id,omitempty"`
+	Name         string              `json:"name"`
+	Prefetch     *struct {
 		Product *map[string]Product  `json:"product,omitempty"`
 		User    *map[string]UserStub `json:"user,omitempty"`
 	} `json:"prefetch,omitempty"`
@@ -10772,10 +10786,12 @@ type AppAnalysisRequest_WebsiteFound struct {
 // current value back, and rejecting the echo would delete a historical reference
 // rather than protect it.
 type Asset struct {
-	AssetManagers     *int           `json:"asset_managers,omitempty"`
-	AssetMeta         *[]ProductMeta `json:"asset_meta,omitempty"`
-	AssetNumericGrade *int           `json:"asset_numeric_grade,omitempty"`
-	AuthorizedUsers   *[]int         `json:"authorized_users,omitempty"`
+	ArchiveBatch      *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt        *time.Time          `json:"archived_at,omitempty"`
+	AssetManagers     *int                `json:"asset_managers,omitempty"`
+	AssetMeta         *[]ProductMeta      `json:"asset_meta,omitempty"`
+	AssetNumericGrade *int                `json:"asset_numeric_grade,omitempty"`
+	AuthorizedUsers   *[]int              `json:"authorized_users,omitempty"`
 
 	// BusinessCriticality * `very high` - Very High
 	// * `high` - High
@@ -10791,7 +10807,10 @@ type Asset struct {
 
 	// DisableSlaBreachNotifications Disable SLA breach notifications if configured in the global settings
 	DisableSlaBreachNotifications *bool `json:"disable_sla_breach_notifications,omitempty"`
-	EnableAssetTagInheritance     *bool `json:"enable_asset_tag_inheritance,omitempty"`
+
+	// DupeDeleteHeldAt When Delete Duplicates was held for this asset. While set, none of its duplicates are deleted.
+	DupeDeleteHeldAt          *time.Time `json:"dupe_delete_held_at,omitempty"`
+	EnableAssetTagInheritance *bool      `json:"enable_asset_tag_inheritance,omitempty"`
 
 	// EnableFullRiskAcceptance Allows full risk acceptance using a risk acceptance form, expiration date, uploaded proof, etc.
 	EnableFullRiskAcceptance *bool `json:"enable_full_risk_acceptance,omitempty"`
@@ -10867,9 +10886,11 @@ type AssetBusinessCriticality string
 // No-ops when the field is absent (replay-safe on PATCH), mirroring
 // dojo.authorization.api_permissions.check_update_permission.
 type AssetAPIScanConfiguration struct {
-	Asset    int  `json:"asset"`
-	Id       *int `json:"id,omitempty"`
-	Prefetch *struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Asset        int                 `json:"asset"`
+	Id           *int                `json:"id,omitempty"`
+	Prefetch     *struct {
 		Product           *map[string]Product           `json:"product,omitempty"`
 		ToolConfiguration *map[string]ToolConfiguration `json:"tool_configuration,omitempty"`
 	} `json:"prefetch,omitempty"`
@@ -11131,9 +11152,11 @@ type DevelopmentEnvironmentRequest struct {
 
 // Endpoint defines model for Endpoint.
 type Endpoint struct {
-	ActiveFindingCount *int   `json:"active_finding_count,omitempty"`
-	EndpointParams     *[]int `json:"endpoint_params,omitempty"`
-	Findings           *[]int `json:"findings,omitempty"`
+	ActiveFindingCount *int                `json:"active_finding_count,omitempty"`
+	ArchiveBatch       *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt         *time.Time          `json:"archived_at,omitempty"`
+	EndpointParams     *[]int              `json:"endpoint_params,omitempty"`
+	Findings           *[]int              `json:"findings,omitempty"`
 
 	// Fragment The fragment identifier which follows the hash mark. The hash mark should be omitted. For example 'section-13', 'paragraph-2'.
 	Fragment *string `json:"fragment,omitempty"`
@@ -11183,8 +11206,10 @@ type EndpointMetaImporterRequest struct {
 
 // Engagement defines model for Engagement.
 type Engagement struct {
-	Active  *bool `json:"active,omitempty"`
-	ApiTest *bool `json:"api_test,omitempty"`
+	Active       *bool               `json:"active,omitempty"`
+	ApiTest      *bool               `json:"api_test,omitempty"`
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
 
 	// BranchTag Tag or branch of the product the engagement tested.
 	BranchTag *string `json:"branch_tag,omitempty"`
@@ -11353,9 +11378,11 @@ type EngagementCheckListRequest struct {
 
 // EngagementPresets defines model for EngagementPresets.
 type EngagementPresets struct {
-	Created          *time.Time `json:"created,omitempty"`
-	Id               *int       `json:"id,omitempty"`
-	NetworkLocations *[]int     `json:"network_locations,omitempty"`
+	ArchiveBatch     *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt       *time.Time          `json:"archived_at,omitempty"`
+	Created          *time.Time          `json:"created,omitempty"`
+	Id               *int                `json:"id,omitempty"`
+	NetworkLocations *[]int              `json:"network_locations,omitempty"`
 
 	// Notes Description of what needs to be tested or setting up environment for testing
 	Notes    *string `json:"notes,omitempty"`
@@ -11564,8 +11591,10 @@ type Finding struct {
 	AcceptedRisks *[]RiskAcceptance `json:"accepted_risks,omitempty"`
 
 	// Active Denotes if this flaw is active or not.
-	Active *bool `json:"active,omitempty"`
-	Age    *int  `json:"age,omitempty"`
+	Active       *bool               `json:"active,omitempty"`
+	Age          *int                `json:"age,omitempty"`
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
 
 	// ComponentName Name of the affected component (library name, part of a system, ...).
 	ComponentName *string `json:"component_name,omitempty"`
@@ -11844,7 +11873,9 @@ type FindingCloseRequest struct {
 // FindingCreate defines model for FindingCreate.
 type FindingCreate struct {
 	// Active Denotes if this flaw is active or not.
-	Active bool `json:"active"`
+	Active       bool                `json:"active"`
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
 
 	// ComponentName Name of the affected component (library name, part of a system, ...).
 	ComponentName *string `json:"component_name,omitempty"`
@@ -12876,6 +12907,7 @@ type ImportScan struct {
 	// * `DrHeader JSON Importer` - DrHeader JSON Importer
 	// * `DSOP Scan` - DSOP Scan
 	// * `Duroc Hog Scan` - Duroc Hog Scan
+	// * `Early Light Scan` - Early Light Scan
 	// * `Edgescan Scan` - Edgescan Scan
 	// * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 	// * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -13308,6 +13340,7 @@ type ImportScanMinimumSeverity string
 // * `DrHeader JSON Importer` - DrHeader JSON Importer
 // * `DSOP Scan` - DSOP Scan
 // * `Duroc Hog Scan` - Duroc Hog Scan
+// * `Early Light Scan` - Early Light Scan
 // * `Edgescan Scan` - Edgescan Scan
 // * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 // * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -13773,6 +13806,7 @@ type ImportScanRequest struct {
 	// * `DrHeader JSON Importer` - DrHeader JSON Importer
 	// * `DSOP Scan` - DSOP Scan
 	// * `Duroc Hog Scan` - Duroc Hog Scan
+	// * `Early Light Scan` - Early Light Scan
 	// * `Edgescan Scan` - Edgescan Scan
 	// * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 	// * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -14202,6 +14236,7 @@ type ImportScanRequestMinimumSeverity string
 // * `DrHeader JSON Importer` - DrHeader JSON Importer
 // * `DSOP Scan` - DSOP Scan
 // * `Duroc Hog Scan` - Duroc Hog Scan
+// * `Early Light Scan` - Early Light Scan
 // * `Edgescan Scan` - Edgescan Scan
 // * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 // * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -14524,7 +14559,7 @@ type JIRAInstance struct {
 	// FindingText Additional text that will be added to the finding in Jira. For example including how the finding was created or who to contact for more information.
 	FindingText *string `json:"finding_text,omitempty"`
 
-	// GlobalJiraSlaNotification This setting can be overidden at the Product level
+	// GlobalJiraSlaNotification Each Jira project configuration can override this: 'Send SLA notifications as comment?' sends them even when this is off, and 'Never send SLA notifications as comment' stops them even when this is on.
 	GlobalJiraSlaNotification *bool `json:"global_jira_sla_notification,omitempty"`
 
 	// HighMappingSeverity Maps to the 'Priority' field in Jira. For example: High
@@ -14599,7 +14634,7 @@ type JIRAInstanceRequest struct {
 	// FindingText Additional text that will be added to the finding in Jira. For example including how the finding was created or who to contact for more information.
 	FindingText *string `json:"finding_text,omitempty"`
 
-	// GlobalJiraSlaNotification This setting can be overidden at the Product level
+	// GlobalJiraSlaNotification Each Jira project configuration can override this: 'Send SLA notifications as comment?' sends them even when this is off, and 'Never send SLA notifications as comment' stops them even when this is on.
 	GlobalJiraSlaNotification *bool `json:"global_jira_sla_notification,omitempty"`
 
 	// HighMappingSeverity Maps to the 'Priority' field in Jira. For example: High
@@ -14642,10 +14677,12 @@ type JIRAInstanceRequestDefaultIssueType string
 
 // JIRAIssue defines model for JIRAIssue.
 type JIRAIssue struct {
-	Engagement   *int `json:"engagement,omitempty"`
-	Finding      *int `json:"finding,omitempty"`
-	FindingGroup *int `json:"finding_group,omitempty"`
-	Id           *int `json:"id,omitempty"`
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Engagement   *int                `json:"engagement,omitempty"`
+	Finding      *int                `json:"finding,omitempty"`
+	FindingGroup *int                `json:"finding_group,omitempty"`
+	Id           *int                `json:"id,omitempty"`
 
 	// JiraChange The date the linked Jira issue was last modified.
 	JiraChange *time.Time `json:"jira_change,omitempty"`
@@ -14676,7 +14713,9 @@ type JIRAIssueRequest struct {
 
 // JIRAProject defines model for JIRAProject.
 type JIRAProject struct {
-	AddVulnerabilityIdToJiraLabel *bool `json:"add_vulnerability_id_to_jira_label,omitempty"`
+	AddVulnerabilityIdToJiraLabel *bool               `json:"add_vulnerability_id_to_jira_label,omitempty"`
+	ArchiveBatch                  *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt                    *time.Time          `json:"archived_at,omitempty"`
 
 	// CloseTransitionFields JIRA fields to send as part of the Close transition, e.g. {"resolution": {"name": "Won't Fix"}, "customfield_10200": "justification"}. Use this when the JIRA workflow requires fields on the close transition screen. Fields not on the transition screen are rejected by JIRA.
 	CloseTransitionFields any     `json:"close_transition_fields,omitempty"`
@@ -14719,6 +14758,9 @@ type JIRAProject struct {
 	// ReopenTransitionFields JIRA fields to send as part of the Reopen transition, e.g. {"customfield_10201": "reopened by DefectDojo"}. Fields not on the transition screen are rejected by JIRA.
 	ReopenTransitionFields               any   `json:"reopen_transition_fields,omitempty"`
 	RiskAcceptanceExpirationNotification *bool `json:"risk_acceptance_expiration_notification,omitempty"`
+
+	// SuppressSlaNotificationComments Overrides the Jira instance's 'Globally send SLA notifications as comment?' setting: no SLA notification is posted as a Jira comment for this Jira project. Email, in-app and other SLA notifications are still sent.
+	SuppressSlaNotificationComments *bool `json:"suppress_sla_notification_comments,omitempty"`
 }
 
 // JIRAProjectRequest defines model for JIRAProjectRequest.
@@ -14760,18 +14802,23 @@ type JIRAProjectRequest struct {
 	// ReopenTransitionFields JIRA fields to send as part of the Reopen transition, e.g. {"customfield_10201": "reopened by DefectDojo"}. Fields not on the transition screen are rejected by JIRA.
 	ReopenTransitionFields               any   `json:"reopen_transition_fields,omitempty"`
 	RiskAcceptanceExpirationNotification *bool `json:"risk_acceptance_expiration_notification,omitempty"`
+
+	// SuppressSlaNotificationComments Overrides the Jira instance's 'Globally send SLA notifications as comment?' setting: no SLA notification is posted as a Jira comment for this Jira project. Email, in-app and other SLA notifications are still sent.
+	SuppressSlaNotificationComments *bool `json:"suppress_sla_notification_comments,omitempty"`
 }
 
 // Language defines model for Language.
 type Language struct {
-	Blank    *int       `json:"blank,omitempty"`
-	Code     *int       `json:"code,omitempty"`
-	Comment  *int       `json:"comment,omitempty"`
-	Created  *time.Time `json:"created,omitempty"`
-	Files    *int       `json:"files,omitempty"`
-	Id       *int       `json:"id,omitempty"`
-	Language int        `json:"language"`
-	Prefetch *struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Blank        *int                `json:"blank,omitempty"`
+	Code         *int                `json:"code,omitempty"`
+	Comment      *int                `json:"comment,omitempty"`
+	Created      *time.Time          `json:"created,omitempty"`
+	Files        *int                `json:"files,omitempty"`
+	Id           *int                `json:"id,omitempty"`
+	Language     int                 `json:"language"`
+	Prefetch     *struct {
 		Language *map[string]LanguageType `json:"language,omitempty"`
 		Product  *map[string]Product      `json:"product,omitempty"`
 		User     *map[string]UserStub     `json:"user,omitempty"`
@@ -14824,6 +14871,9 @@ type Location struct {
 
 // LocationFindingReference Serializer for the LocationFindingReference model with serializers for the related objects.
 type LocationFindingReference struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+
 	// AuditTime The time when the audit was performed
 	AuditTime *time.Time `json:"audit_time,omitempty"`
 
@@ -14921,6 +14971,9 @@ type LocationFindingReferenceRequestStatus string
 
 // LocationProductReference Serializer for the LocationProductReference model with serializers for the related objects.
 type LocationProductReference struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+
 	// Created Time that the object was initially created, and saved to the database
 	Created       *time.Time `json:"created,omitempty"`
 	Id            *int       `json:"id,omitempty"`
@@ -14995,14 +15048,16 @@ type LocationProductReferenceRequestStatus string
 
 // Meta defines model for Meta.
 type Meta struct {
-	Endpoint        *int   `json:"endpoint,omitempty"`
-	Finding         *int   `json:"finding,omitempty"`
-	Id              *int   `json:"id,omitempty"`
-	Location        *int   `json:"location,omitempty"`
-	LocationProduct *int   `json:"location_product,omitempty"`
-	Name            string `json:"name"`
-	Product         *int   `json:"product,omitempty"`
-	Value           string `json:"value"`
+	ArchiveBatch    *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt      *time.Time          `json:"archived_at,omitempty"`
+	Endpoint        *int                `json:"endpoint,omitempty"`
+	Finding         *int                `json:"finding,omitempty"`
+	Id              *int                `json:"id,omitempty"`
+	Location        *int                `json:"location,omitempty"`
+	LocationProduct *int                `json:"location_product,omitempty"`
+	Name            string              `json:"name"`
+	Product         *int                `json:"product,omitempty"`
+	Value           string              `json:"value"`
 }
 
 // MetaMain defines model for MetaMain.
@@ -15521,7 +15576,9 @@ type NotificationsRequestUserMentioned string
 // No-ops when the field is absent or unchanged (replay-safe), mirroring
 // dojo.authorization.api_permissions.check_update_permission.
 type Organization struct {
-	AuthorizedUsers *[]int `json:"authorized_users,omitempty"`
+	ArchiveBatch    *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt      *time.Time          `json:"archived_at,omitempty"`
+	AuthorizedUsers *[]int              `json:"authorized_users,omitempty"`
 
 	// Created Time that the object was initially created, and saved to the database
 	Created       *time.Time `json:"created,omitempty"`
@@ -16934,7 +16991,7 @@ type PatchedJIRAInstanceRequest struct {
 	// FindingText Additional text that will be added to the finding in Jira. For example including how the finding was created or who to contact for more information.
 	FindingText *string `json:"finding_text,omitempty"`
 
-	// GlobalJiraSlaNotification This setting can be overidden at the Product level
+	// GlobalJiraSlaNotification Each Jira project configuration can override this: 'Send SLA notifications as comment?' sends them even when this is off, and 'Never send SLA notifications as comment' stops them even when this is on.
 	GlobalJiraSlaNotification *bool `json:"global_jira_sla_notification,omitempty"`
 
 	// HighMappingSeverity Maps to the 'Priority' field in Jira. For example: High
@@ -17030,6 +17087,9 @@ type PatchedJIRAProjectRequest struct {
 	// ReopenTransitionFields JIRA fields to send as part of the Reopen transition, e.g. {"customfield_10201": "reopened by DefectDojo"}. Fields not on the transition screen are rejected by JIRA.
 	ReopenTransitionFields               any   `json:"reopen_transition_fields,omitempty"`
 	RiskAcceptanceExpirationNotification *bool `json:"risk_acceptance_expiration_notification,omitempty"`
+
+	// SuppressSlaNotificationComments Overrides the Jira instance's 'Globally send SLA notifications as comment?' setting: no SLA notification is posted as a Jira comment for this Jira project. Email, in-app and other SLA notifications are still sent.
+	SuppressSlaNotificationComments *bool `json:"suppress_sla_notification_comments,omitempty"`
 }
 
 // PatchedLanguageRequest defines model for PatchedLanguageRequest.
@@ -17910,6 +17970,9 @@ type PatchedSystemSettingsRequest struct {
 	// ProductGradeF Percentage score for an 'F' <=
 	ProductGradeF *int `json:"product_grade_f,omitempty"`
 
+	// ReadOnlyMode Rejects all changes from the UI and the API, and pauses scheduled background jobs. Superusers can still change System Settings, so they can turn this off. Turn it on to freeze this instance before a migration.
+	ReadOnlyMode *bool `json:"read_only_mode,omitempty"`
+
 	// RetroactiveFalsePositiveHistory (EXPERIMENTAL) FP History will also retroactively mark/unmark all existing equal findings in the same product as a false positives. Only works if the False Positive History feature is also enabled.
 	RetroactiveFalsePositiveHistory *bool `json:"retroactive_false_positive_history,omitempty"`
 
@@ -18204,7 +18267,9 @@ type PatchedUserRequest struct {
 // current value back, and rejecting the echo would delete a historical reference
 // rather than protect it.
 type Product struct {
-	AuthorizedUsers *[]int `json:"authorized_users,omitempty"`
+	ArchiveBatch    *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt      *time.Time          `json:"archived_at,omitempty"`
+	AuthorizedUsers *[]int              `json:"authorized_users,omitempty"`
 
 	// BusinessCriticality * `very high` - Very High
 	// * `high` - High
@@ -18220,6 +18285,9 @@ type Product struct {
 
 	// DisableSlaBreachNotifications Disable SLA breach notifications if configured in the global settings
 	DisableSlaBreachNotifications *bool `json:"disable_sla_breach_notifications,omitempty"`
+
+	// DupeDeleteHeldAt When Delete Duplicates was held for this asset. While set, none of its duplicates are deleted.
+	DupeDeleteHeldAt *time.Time `json:"dupe_delete_held_at,omitempty"`
 
 	// EnableFullRiskAcceptance Allows full risk acceptance using a risk acceptance form, expiration date, uploaded proof, etc.
 	EnableFullRiskAcceptance *bool `json:"enable_full_risk_acceptance,omitempty"`
@@ -18301,8 +18369,10 @@ type ProductBusinessCriticality string
 // No-ops when the field is absent (replay-safe on PATCH), mirroring
 // dojo.authorization.api_permissions.check_update_permission.
 type ProductAPIScanConfiguration struct {
-	Id       *int `json:"id,omitempty"`
-	Prefetch *struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Id           *int                `json:"id,omitempty"`
+	Prefetch     *struct {
 		Product           *map[string]Product           `json:"product,omitempty"`
 		ToolConfiguration *map[string]ToolConfiguration `json:"tool_configuration,omitempty"`
 	} `json:"prefetch,omitempty"`
@@ -18545,7 +18615,9 @@ type ProductRequestBusinessCriticality string
 // No-ops when the field is absent or unchanged (replay-safe), mirroring
 // dojo.authorization.api_permissions.check_update_permission.
 type ProductType struct {
-	AuthorizedUsers *[]int `json:"authorized_users,omitempty"`
+	ArchiveBatch    *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt      *time.Time          `json:"archived_at,omitempty"`
+	AuthorizedUsers *[]int              `json:"authorized_users,omitempty"`
 
 	// Created Time that the object was initially created, and saved to the database
 	Created         *time.Time `json:"created,omitempty"`
@@ -18800,6 +18872,7 @@ type ReImportScan struct {
 	// * `DrHeader JSON Importer` - DrHeader JSON Importer
 	// * `DSOP Scan` - DSOP Scan
 	// * `Duroc Hog Scan` - Duroc Hog Scan
+	// * `Early Light Scan` - Early Light Scan
 	// * `Edgescan Scan` - Edgescan Scan
 	// * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 	// * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -19232,6 +19305,7 @@ type ReImportScanMinimumSeverity string
 // * `DrHeader JSON Importer` - DrHeader JSON Importer
 // * `DSOP Scan` - DSOP Scan
 // * `Duroc Hog Scan` - Duroc Hog Scan
+// * `Early Light Scan` - Early Light Scan
 // * `Edgescan Scan` - Edgescan Scan
 // * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 // * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -19699,6 +19773,7 @@ type ReImportScanRequest struct {
 	// * `DrHeader JSON Importer` - DrHeader JSON Importer
 	// * `DSOP Scan` - DSOP Scan
 	// * `Duroc Hog Scan` - Duroc Hog Scan
+	// * `Early Light Scan` - Early Light Scan
 	// * `Edgescan Scan` - Edgescan Scan
 	// * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 	// * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -20129,6 +20204,7 @@ type ReImportScanRequestMinimumSeverity string
 // * `DrHeader JSON Importer` - DrHeader JSON Importer
 // * `DSOP Scan` - DSOP Scan
 // * `Duroc Hog Scan` - Duroc Hog Scan
+// * `Early Light Scan` - Early Light Scan
 // * `Edgescan Scan` - Edgescan Scan
 // * `Elastic Security:CNVM - Connectors Import` - Elastic Security:CNVM - Connectors Import
 // * `Elastic Security:Detections - Connectors Import` - Elastic Security:Detections - Connectors Import
@@ -21044,6 +21120,9 @@ type SystemSettings struct {
 	// ProductGradeF Percentage score for an 'F' <=
 	ProductGradeF *int `json:"product_grade_f,omitempty"`
 
+	// ReadOnlyMode Rejects all changes from the UI and the API, and pauses scheduled background jobs. Superusers can still change System Settings, so they can turn this off. Turn it on to freeze this instance before a migration.
+	ReadOnlyMode *bool `json:"read_only_mode,omitempty"`
+
 	// RetroactiveFalsePositiveHistory (EXPERIMENTAL) FP History will also retroactively mark/unmark all existing equal findings in the same product as a false positives. Only works if the False Positive History feature is also enabled.
 	RetroactiveFalsePositiveHistory *bool `json:"retroactive_false_positive_history,omitempty"`
 
@@ -21255,6 +21334,9 @@ type SystemSettingsRequest struct {
 	// ProductGradeF Percentage score for an 'F' <=
 	ProductGradeF *int `json:"product_grade_f,omitempty"`
 
+	// ReadOnlyMode Rejects all changes from the UI and the API, and pauses scheduled background jobs. Superusers can still change System Settings, so they can turn this off. Turn it on to freeze this instance before a migration.
+	ReadOnlyMode *bool `json:"read_only_mode,omitempty"`
+
 	// RetroactiveFalsePositiveHistory (EXPERIMENTAL) FP History will also retroactively mark/unmark all existing equal findings in the same product as a false positives. Only works if the False Positive History feature is also enabled.
 	RetroactiveFalsePositiveHistory *bool `json:"retroactive_false_positive_history,omitempty"`
 
@@ -21306,7 +21388,9 @@ type TagRequest struct {
 
 // Test defines model for Test.
 type Test struct {
-	ApiScanConfiguration *int `json:"api_scan_configuration,omitempty"`
+	ApiScanConfiguration *int                `json:"api_scan_configuration,omitempty"`
+	ArchiveBatch         *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt           *time.Time          `json:"archived_at,omitempty"`
 
 	// BranchTag Tag or branch that was tested, a reimport may update this field.
 	BranchTag *string `json:"branch_tag,omitempty"`
@@ -21345,7 +21429,9 @@ type Test struct {
 
 // TestCreate defines model for TestCreate.
 type TestCreate struct {
-	ApiScanConfiguration *int `json:"api_scan_configuration,omitempty"`
+	ApiScanConfiguration *int                `json:"api_scan_configuration,omitempty"`
+	ArchiveBatch         *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt           *time.Time          `json:"archived_at,omitempty"`
 
 	// BranchTag Tag or branch that was tested, a reimport may update this field.
 	BranchTag *string `json:"branch_tag,omitempty"`
@@ -21402,6 +21488,9 @@ type TestCreateRequest struct {
 
 // TestImport defines model for TestImport.
 type TestImport struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+
 	// BranchTag Tag or branch that was tested, a reimport may update this field.
 	BranchTag *string `json:"branch_tag,omitempty"`
 
@@ -21427,12 +21516,14 @@ type TestImportFindingAction struct {
 	// * `C` - closed
 	// * `R` - reactivated
 	// * `U` - untouched
-	Action     *TestImportFindingActionAction `json:"action,omitempty"`
-	Created    *time.Time                     `json:"created,omitempty"`
-	Finding    *int                           `json:"finding,omitempty"`
-	Id         *int                           `json:"id,omitempty"`
-	Modified   *time.Time                     `json:"modified,omitempty"`
-	TestImport *int                           `json:"test_import,omitempty"`
+	Action       *TestImportFindingActionAction `json:"action,omitempty"`
+	ArchiveBatch *openapi_types.UUID            `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time                     `json:"archived_at,omitempty"`
+	Created      *time.Time                     `json:"created,omitempty"`
+	Finding      *int                           `json:"finding,omitempty"`
+	Id           *int                           `json:"id,omitempty"`
+	Modified     *time.Time                     `json:"modified,omitempty"`
+	TestImport   *int                           `json:"test_import,omitempty"`
 }
 
 // TestImportFindingActionAction * `N` - created
@@ -21597,11 +21688,13 @@ type ToolConfigurationRequestAuthenticationType string
 // No-ops when the field is absent (replay-safe on PATCH), mirroring
 // dojo.authorization.api_permissions.check_update_permission.
 type ToolProductSettings struct {
-	Description *string `json:"description,omitempty"`
-	Id          *int    `json:"id,omitempty"`
-	Name        string  `json:"name"`
-	Notes       *[]int  `json:"notes,omitempty"`
-	Prefetch    *struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+	Description  *string             `json:"description,omitempty"`
+	Id           *int                `json:"id,omitempty"`
+	Name         string              `json:"name"`
+	Notes        *[]int              `json:"notes,omitempty"`
+	Prefetch     *struct {
 		Notes             *map[string]Note              `json:"notes,omitempty"`
 		Product           *map[string]Product           `json:"product,omitempty"`
 		ToolConfiguration *map[string]ToolConfiguration `json:"tool_configuration,omitempty"`
@@ -21924,7 +22017,9 @@ type UserStub struct {
 
 // V3EndpointCompatible Serializes a LocationProductReference model to something that looks like an Endpoint.
 type V3EndpointCompatible struct {
-	ActiveFindingCount *int `json:"active_finding_count,omitempty"`
+	ActiveFindingCount *int                `json:"active_finding_count,omitempty"`
+	ArchiveBatch       *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt         *time.Time          `json:"archived_at,omitempty"`
 
 	// Created Time that the object was initially created, and saved to the database
 	Created    *time.Time `json:"created,omitempty"`
@@ -21973,6 +22068,9 @@ type V3EndpointCompatibleStatus string
 
 // V3EndpointStatusCompatible Serializes a LocationFindingReference model to something that looks like an Endpoint_Status.
 type V3EndpointStatusCompatible struct {
+	ArchiveBatch *openapi_types.UUID `json:"archive_batch,omitempty"`
+	ArchivedAt   *time.Time          `json:"archived_at,omitempty"`
+
 	// AuditTime The time when the audit was performed
 	AuditTime *time.Time `json:"audit_time,omitempty"`
 
@@ -22144,6 +22242,7 @@ type AssetsListParams struct {
 	// * `7` - Past year
 	Created          *AssetsListParamsCreated `form:"created,omitempty" json:"created,omitempty"`
 	Description      *string                  `form:"description,omitempty" json:"description,omitempty"`
+	DupeDeleteHeld   *bool                    `form:"dupe_delete_held,omitempty" json:"dupe_delete_held,omitempty"`
 	ExternalAudience *bool                    `form:"external_audience,omitempty" json:"external_audience,omitempty"`
 
 	// HasTags Has tags
@@ -22380,9 +22479,9 @@ type EndpointStatusListParams struct {
 	Finding       *int     `form:"finding,omitempty" json:"finding,omitempty"`
 
 	// Limit Number of results to return per page.
-	Limit       *int    `form:"limit,omitempty" json:"limit,omitempty"`
-	Mitigated   *bool   `form:"mitigated,omitempty" json:"mitigated,omitempty"`
-	MitigatedBy *string `form:"mitigated_by,omitempty" json:"mitigated_by,omitempty"`
+	Limit       *int  `form:"limit,omitempty" json:"limit,omitempty"`
+	Mitigated   *bool `form:"mitigated,omitempty" json:"mitigated,omitempty"`
+	MitigatedBy *int  `form:"mitigated_by,omitempty" json:"mitigated_by,omitempty"`
 
 	// Offset The initial index from which to return the results.
 	Offset       *int  `form:"offset,omitempty" json:"offset,omitempty"`
@@ -22590,10 +22689,27 @@ type EngagementsDeletePreviewListParams struct {
 
 // ExportManifestRetrieveParams defines parameters for ExportManifestRetrieve.
 type ExportManifestRetrieveParams struct {
-	Format *ExportManifestRetrieveParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+	// AuditHistory Add the audit history of the product to the stream, and its counts to the manifest. The stream sends audit_event lines, then legacy_audit_entry lines, after the import history.
+	AuditHistory *bool `form:"audit_history,omitempty" json:"audit_history,omitempty"`
 
-	// MaxFileBytes File size cap in bytes. The product export carries a file of this size or less inline as base64, and a larger file keeps its size with no data. The manifest counts larger files in files_over_cap.
+	// ExternalIssues Add the GitHub projects, GitHub issue links and SonarQube issues of the product to the stream, and the GitHub configurations and the counts of projects and issues to the manifest. The header holds the product GitHub projects. Finding lines hold their GitHub issue and their SonarQube issue with its transitions. No GitHub API key crosses.
+	ExternalIssues *bool `form:"external_issues,omitempty" json:"external_issues,omitempty"`
+
+	// FileCounts Count files_over_cap by reading the size of every file in storage. With false the manifest skips that read, and files_over_cap is null.
+	FileCounts *bool                               `form:"file_counts,omitempty" json:"file_counts,omitempty"`
+	Format     *ExportManifestRetrieveParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+
+	// ImportHistory Add the import history of the product to the stream, and its counts to the manifest. The stream sends test_import lines, each followed by test_import_actions lines, after the risk acceptances.
+	ImportHistory *bool `form:"import_history,omitempty" json:"import_history,omitempty"`
+
+	// Jira Add the Jira projects and issue links of the product to the stream, and the Jira instances and the counts of projects and issues to the manifest. The header holds the product projects. Engagement lines hold their project and issue. Finding lines hold their issue. No password crosses.
+	Jira *bool `form:"jira,omitempty" json:"jira,omitempty"`
+
+	// MaxFileBytes File size cap in bytes, at most 104857600. The product export carries a file of this size or less inline as base64. A larger file keeps its size with no data. The manifest counts larger files in files_over_cap. The files of one line carry at most 48 MiB of base64 text in all. A file past that has no data and the error line_cap.
 	MaxFileBytes *int `form:"max_file_bytes,omitempty" json:"max_file_bytes,omitempty"`
+
+	// ProductExtras Add the tracking files, benchmark results, answered questionnaires and endpoints of the product to the stream. Add the counts of the first three to the manifest. The stream sends tracking_file, benchmark, answered_survey and product_endpoint lines after the risk acceptances.
+	ProductExtras *bool `form:"product_extras,omitempty" json:"product_extras,omitempty"`
 }
 
 // ExportManifestRetrieveParamsFormat defines parameters for ExportManifestRetrieve.
@@ -22601,10 +22717,24 @@ type ExportManifestRetrieveParamsFormat string
 
 // ExportProductsRetrieveParams defines parameters for ExportProductsRetrieve.
 type ExportProductsRetrieveParams struct {
-	Format *ExportProductsRetrieveParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+	// AuditHistory Add the audit history of the product to the stream, and its counts to the manifest. The stream sends audit_event lines, then legacy_audit_entry lines, after the import history.
+	AuditHistory *bool `form:"audit_history,omitempty" json:"audit_history,omitempty"`
 
-	// MaxFileBytes File size cap in bytes. The product export carries a file of this size or less inline as base64, and a larger file keeps its size with no data. The manifest counts larger files in files_over_cap.
+	// ExternalIssues Add the GitHub projects, GitHub issue links and SonarQube issues of the product to the stream, and the GitHub configurations and the counts of projects and issues to the manifest. The header holds the product GitHub projects. Finding lines hold their GitHub issue and their SonarQube issue with its transitions. No GitHub API key crosses.
+	ExternalIssues *bool                               `form:"external_issues,omitempty" json:"external_issues,omitempty"`
+	Format         *ExportProductsRetrieveParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+
+	// ImportHistory Add the import history of the product to the stream, and its counts to the manifest. The stream sends test_import lines, each followed by test_import_actions lines, after the risk acceptances.
+	ImportHistory *bool `form:"import_history,omitempty" json:"import_history,omitempty"`
+
+	// Jira Add the Jira projects and issue links of the product to the stream, and the Jira instances and the counts of projects and issues to the manifest. The header holds the product projects. Engagement lines hold their project and issue. Finding lines hold their issue. No password crosses.
+	Jira *bool `form:"jira,omitempty" json:"jira,omitempty"`
+
+	// MaxFileBytes File size cap in bytes, at most 104857600. The product export carries a file of this size or less inline as base64. A larger file keeps its size with no data. The manifest counts larger files in files_over_cap. The files of one line carry at most 48 MiB of base64 text in all. A file past that has no data and the error line_cap.
 	MaxFileBytes *int `form:"max_file_bytes,omitempty" json:"max_file_bytes,omitempty"`
+
+	// ProductExtras Add the tracking files, benchmark results, answered questionnaires and endpoints of the product to the stream. Add the counts of the first three to the manifest. The stream sends tracking_file, benchmark, answered_survey and product_endpoint lines after the risk acceptances.
+	ProductExtras *bool `form:"product_extras,omitempty" json:"product_extras,omitempty"`
 }
 
 // ExportProductsRetrieveParamsFormat defines parameters for ExportProductsRetrieve.
@@ -22663,9 +22793,11 @@ type FindingTemplatesDeletePreviewListParams struct {
 
 // FindingsListParams defines parameters for FindingsList.
 type FindingsListParams struct {
-	Active           *bool   `form:"active,omitempty" json:"active,omitempty"`
-	ComponentName    *string `form:"component_name,omitempty" json:"component_name,omitempty"`
-	ComponentVersion *string `form:"component_version,omitempty" json:"component_version,omitempty"`
+	Active           *bool               `form:"active,omitempty" json:"active,omitempty"`
+	ArchiveBatch     *openapi_types.UUID `form:"archive_batch,omitempty" json:"archive_batch,omitempty"`
+	ArchivedAt       *time.Time          `form:"archived_at,omitempty" json:"archived_at,omitempty"`
+	ComponentName    *string             `form:"component_name,omitempty" json:"component_name,omitempty"`
+	ComponentVersion *string             `form:"component_version,omitempty" json:"component_version,omitempty"`
 
 	// Created Time that the object was initially created, and saved to the database
 	//
@@ -22711,6 +22843,9 @@ type FindingsListParams struct {
 
 	// Endpoints Multiple values may be separated by commas.
 	Endpoints *[]int `form:"endpoints,omitempty" json:"endpoints,omitempty"`
+
+	// Engagement Multiple values may be separated by commas.
+	Engagement *[]int `form:"engagement,omitempty" json:"engagement,omitempty"`
 
 	// EpssPercentileMax The range of EPSS percentiles to filter on; the min input is a lower bound, the max is an upper bound. Leaving one empty will skip that bound (e.g., leaving the min bound input empty will filter only on the max bound -- filtering on "less than or equal"). Leading 0 required.
 	EpssPercentileMax *float64 `form:"epss_percentile_max,omitempty" json:"epss_percentile_max,omitempty"`
@@ -22906,6 +23041,12 @@ type FindingsListParams struct {
 	// Prefetch List of fields for which to prefetch model instances and add those to the response
 	Prefetch *[]FindingsListParamsPrefetch `form:"prefetch,omitempty" json:"prefetch,omitempty"`
 
+	// ProdType Multiple values may be separated by commas.
+	ProdType *[]int `form:"prod_type,omitempty" json:"prod_type,omitempty"`
+
+	// Product Multiple values may be separated by commas.
+	Product *[]int `form:"product,omitempty" json:"product,omitempty"`
+
 	// ProductLifecycle Comma separated list of exact Asset lifecycles
 	ProductLifecycle *string `form:"product_lifecycle,omitempty" json:"product_lifecycle,omitempty"`
 
@@ -23036,9 +23177,11 @@ type FindingsAcceptRisksCreateMultipartBody = []AcceptedRiskRequest
 
 // FindingsAcceptRisksCreateParams defines parameters for FindingsAcceptRisksCreate.
 type FindingsAcceptRisksCreateParams struct {
-	Active           *bool   `form:"active,omitempty" json:"active,omitempty"`
-	ComponentName    *string `form:"component_name,omitempty" json:"component_name,omitempty"`
-	ComponentVersion *string `form:"component_version,omitempty" json:"component_version,omitempty"`
+	Active           *bool               `form:"active,omitempty" json:"active,omitempty"`
+	ArchiveBatch     *openapi_types.UUID `form:"archive_batch,omitempty" json:"archive_batch,omitempty"`
+	ArchivedAt       *time.Time          `form:"archived_at,omitempty" json:"archived_at,omitempty"`
+	ComponentName    *string             `form:"component_name,omitempty" json:"component_name,omitempty"`
+	ComponentVersion *string             `form:"component_version,omitempty" json:"component_version,omitempty"`
 
 	// Created Time that the object was initially created, and saved to the database
 	//
@@ -23084,6 +23227,9 @@ type FindingsAcceptRisksCreateParams struct {
 
 	// Endpoints Multiple values may be separated by commas.
 	Endpoints *[]int `form:"endpoints,omitempty" json:"endpoints,omitempty"`
+
+	// Engagement Multiple values may be separated by commas.
+	Engagement *[]int `form:"engagement,omitempty" json:"engagement,omitempty"`
 
 	// EpssPercentileMax The range of EPSS percentiles to filter on; the min input is a lower bound, the max is an upper bound. Leaving one empty will skip that bound (e.g., leaving the min bound input empty will filter only on the max bound -- filtering on "less than or equal"). Leading 0 required.
 	EpssPercentileMax *float64 `form:"epss_percentile_max,omitempty" json:"epss_percentile_max,omitempty"`
@@ -23276,6 +23422,12 @@ type FindingsAcceptRisksCreateParams struct {
 	PlannedRemediationDate    *openapi_types.Date `form:"planned_remediation_date,omitempty" json:"planned_remediation_date,omitempty"`
 	PlannedRemediationVersion *string             `form:"planned_remediation_version,omitempty" json:"planned_remediation_version,omitempty"`
 
+	// ProdType Multiple values may be separated by commas.
+	ProdType *[]int `form:"prod_type,omitempty" json:"prod_type,omitempty"`
+
+	// Product Multiple values may be separated by commas.
+	Product *[]int `form:"product,omitempty" json:"product,omitempty"`
+
 	// ProductLifecycle Comma separated list of exact Asset lifecycles
 	ProductLifecycle *string `form:"product_lifecycle,omitempty" json:"product_lifecycle,omitempty"`
 
@@ -23417,8 +23569,14 @@ type FindingsDeletePreviewListParams struct {
 
 // FindingsMetadataDestroyParams defines parameters for FindingsMetadataDestroy.
 type FindingsMetadataDestroyParams struct {
-	// Name name of the metadata to retrieve. If name is empty, return all the                                     metadata associated with the finding
-	Name int `form:"name" json:"name"`
+	// Name Name of the metadata entry to delete
+	Name string `form:"name" json:"name"`
+}
+
+// FindingsMetadataUpdateParams defines parameters for FindingsMetadataUpdate.
+type FindingsMetadataUpdateParams struct {
+	// Name Name of the metadata entry to edit. If no entry has this name, one is created.
+	Name string `form:"name" json:"name"`
 }
 
 // JiraConfigurationsListParams defines parameters for JiraConfigurationsList.
@@ -24554,6 +24712,7 @@ type ProductsListParams struct {
 	// * `7` - Past year
 	Created          *ProductsListParamsCreated `form:"created,omitempty" json:"created,omitempty"`
 	Description      *string                    `form:"description,omitempty" json:"description,omitempty"`
+	DupeDeleteHeld   *bool                      `form:"dupe_delete_held,omitempty" json:"dupe_delete_held,omitempty"`
 	ExternalAudience *bool                      `form:"external_audience,omitempty" json:"external_audience,omitempty"`
 
 	// HasTags Has tags
@@ -29779,63 +29938,134 @@ type ClientInterface interface {
 	AssetApiScanConfigurationsDeletePreviewList(ctx context.Context, id int, params *AssetApiScanConfigurationsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsList performs a GET /api/v2/assets/ (the `AssetsList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsList(ctx context.Context, params *AssetsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsCreateWithBody performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsCreate performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsCreate(ctx context.Context, body AssetsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsCreateWithFormdataBody performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsCreateWithFormdataBody(ctx context.Context, body AssetsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsDestroy performs a DELETE /api/v2/assets/{id}/ (the `AssetsDestroy` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsRetrieve performs a GET /api/v2/assets/{id}/ (the `AssetsRetrieve` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsRetrieve(ctx context.Context, id int, params *AssetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsPartialUpdateWithBody performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsPartialUpdate performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsPartialUpdate(ctx context.Context, id int, body AssetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsPartialUpdateWithFormdataBody performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsPartialUpdateWithFormdataBody(ctx context.Context, id int, body AssetsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsUpdateWithBody performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsUpdate performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsUpdate(ctx context.Context, id int, body AssetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsUpdateWithFormdataBody performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsUpdateWithFormdataBody(ctx context.Context, id int, body AssetsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AssetsClearDupeDeleteHoldCreate performs a POST /api/v2/assets/{id}/clear_dupe_delete_hold/ (the `AssetsClearDupeDeleteHoldCreate` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	AssetsClearDupeDeleteHoldCreate(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AssetsDeletePreviewList performs a GET /api/v2/assets/{id}/delete_preview/ (the `AssetsDeletePreviewList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsDeletePreviewList(ctx context.Context, id int, params *AssetsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsGenerateReportCreateWithBody performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsGenerateReportCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsGenerateReportCreate performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsGenerateReportCreate(ctx context.Context, id int, body AssetsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssetsGenerateReportCreateWithFormdataBody performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsGenerateReportCreateWithFormdataBody(ctx context.Context, id int, body AssetsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CeleryQueueDetailsList Get per-task breakdown of the Celery queue
@@ -30387,15 +30617,15 @@ type ClientInterface interface {
 
 	// FindingsMetadataUpdateWithBody performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	FindingsMetadataUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	FindingsMetadataUpdateWithBody(ctx context.Context, id int, params *FindingsMetadataUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindingsMetadataUpdate performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	FindingsMetadataUpdate(ctx context.Context, id int, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	FindingsMetadataUpdate(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindingsMetadataUpdateWithFormdataBody performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	FindingsMetadataUpdateWithFormdataBody(ctx context.Context, id int, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	FindingsMetadataUpdateWithFormdataBody(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FindingsNotesRetrieve performs a GET /api/v2/findings/{id}/notes/ (the `FindingsNotesRetrieve` operationId) request.
 	FindingsNotesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -31652,63 +31882,134 @@ type ClientInterface interface {
 	ProductTypesGenerateReportCreateWithFormdataBody(ctx context.Context, id int, body ProductTypesGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsList performs a GET /api/v2/products/ (the `ProductsList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsList(ctx context.Context, params *ProductsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsCreateWithBody performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsCreate performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsCreate(ctx context.Context, body ProductsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsCreateWithFormdataBody performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsCreateWithFormdataBody(ctx context.Context, body ProductsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsDestroy performs a DELETE /api/v2/products/{id}/ (the `ProductsDestroy` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsRetrieve performs a GET /api/v2/products/{id}/ (the `ProductsRetrieve` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsRetrieve(ctx context.Context, id int, params *ProductsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsPartialUpdateWithBody performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsPartialUpdate performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsPartialUpdate(ctx context.Context, id int, body ProductsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsPartialUpdateWithFormdataBody performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsPartialUpdateWithFormdataBody(ctx context.Context, id int, body ProductsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsUpdateWithBody performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsUpdate performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsUpdate(ctx context.Context, id int, body ProductsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsUpdateWithFormdataBody performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsUpdateWithFormdataBody(ctx context.Context, id int, body ProductsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProductsClearDupeDeleteHoldCreate performs a POST /api/v2/products/{id}/clear_dupe_delete_hold/ (the `ProductsClearDupeDeleteHoldCreate` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	ProductsClearDupeDeleteHoldCreate(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProductsDeletePreviewList performs a GET /api/v2/products/{id}/delete_preview/ (the `ProductsDeletePreviewList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsDeletePreviewList(ctx context.Context, id int, params *ProductsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsGenerateReportCreateWithBody performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsGenerateReportCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsGenerateReportCreate performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsGenerateReportCreate(ctx context.Context, id int, body ProductsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProductsGenerateReportCreateWithFormdataBody performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsGenerateReportCreateWithFormdataBody(ctx context.Context, id int, body ProductsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RegulationsList performs a GET /api/v2/regulations/ (the `RegulationsList` operationId) request.
@@ -33162,6 +33463,10 @@ func (c *Client) AssetApiScanConfigurationsDeletePreviewList(ctx context.Context
 }
 
 // AssetsList performs a GET /api/v2/assets/ (the `AssetsList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsList(ctx context.Context, params *AssetsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsListRequest(c.Server, params)
 	if err != nil {
@@ -33176,6 +33481,10 @@ func (c *Client) AssetsList(ctx context.Context, params *AssetsListParams, reqEd
 
 // AssetsCreateWithBody performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -33190,6 +33499,10 @@ func (c *Client) AssetsCreateWithBody(ctx context.Context, contentType string, b
 
 // AssetsCreate performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsCreate(ctx context.Context, body AssetsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsCreateRequest(c.Server, body)
 	if err != nil {
@@ -33204,6 +33517,10 @@ func (c *Client) AssetsCreate(ctx context.Context, body AssetsCreateJSONRequestB
 
 // AssetsCreateWithFormdataBody performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsCreateWithFormdataBody(ctx context.Context, body AssetsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -33217,6 +33534,10 @@ func (c *Client) AssetsCreateWithFormdataBody(ctx context.Context, body AssetsCr
 }
 
 // AssetsDestroy performs a DELETE /api/v2/assets/{id}/ (the `AssetsDestroy` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -33230,6 +33551,10 @@ func (c *Client) AssetsDestroy(ctx context.Context, id int, reqEditors ...Reques
 }
 
 // AssetsRetrieve performs a GET /api/v2/assets/{id}/ (the `AssetsRetrieve` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsRetrieve(ctx context.Context, id int, params *AssetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -33244,6 +33569,10 @@ func (c *Client) AssetsRetrieve(ctx context.Context, id int, params *AssetsRetri
 
 // AssetsPartialUpdateWithBody performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -33258,6 +33587,10 @@ func (c *Client) AssetsPartialUpdateWithBody(ctx context.Context, id int, conten
 
 // AssetsPartialUpdate performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsPartialUpdate(ctx context.Context, id int, body AssetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -33272,6 +33605,10 @@ func (c *Client) AssetsPartialUpdate(ctx context.Context, id int, body AssetsPar
 
 // AssetsPartialUpdateWithFormdataBody performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsPartialUpdateWithFormdataBody(ctx context.Context, id int, body AssetsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -33286,6 +33623,10 @@ func (c *Client) AssetsPartialUpdateWithFormdataBody(ctx context.Context, id int
 
 // AssetsUpdateWithBody performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -33300,6 +33641,10 @@ func (c *Client) AssetsUpdateWithBody(ctx context.Context, id int, contentType s
 
 // AssetsUpdate performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsUpdate(ctx context.Context, id int, body AssetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -33314,6 +33659,10 @@ func (c *Client) AssetsUpdate(ctx context.Context, id int, body AssetsUpdateJSON
 
 // AssetsUpdateWithFormdataBody performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsUpdateWithFormdataBody(ctx context.Context, id int, body AssetsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -33326,7 +33675,28 @@ func (c *Client) AssetsUpdateWithFormdataBody(ctx context.Context, id int, body 
 	return c.Client.Do(req)
 }
 
+// AssetsClearDupeDeleteHoldCreate performs a POST /api/v2/assets/{id}/clear_dupe_delete_hold/ (the `AssetsClearDupeDeleteHoldCreate` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+func (c *Client) AssetsClearDupeDeleteHoldCreate(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssetsClearDupeDeleteHoldCreateRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AssetsDeletePreviewList performs a GET /api/v2/assets/{id}/delete_preview/ (the `AssetsDeletePreviewList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsDeletePreviewList(ctx context.Context, id int, params *AssetsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsDeletePreviewListRequest(c.Server, id, params)
 	if err != nil {
@@ -33341,6 +33711,10 @@ func (c *Client) AssetsDeletePreviewList(ctx context.Context, id int, params *As
 
 // AssetsGenerateReportCreateWithBody performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsGenerateReportCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsGenerateReportCreateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -33355,6 +33729,10 @@ func (c *Client) AssetsGenerateReportCreateWithBody(ctx context.Context, id int,
 
 // AssetsGenerateReportCreate performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsGenerateReportCreate(ctx context.Context, id int, body AssetsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsGenerateReportCreateRequest(c.Server, id, body)
 	if err != nil {
@@ -33369,6 +33747,10 @@ func (c *Client) AssetsGenerateReportCreate(ctx context.Context, id int, body As
 
 // AssetsGenerateReportCreateWithFormdataBody performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) AssetsGenerateReportCreateWithFormdataBody(ctx context.Context, id int, body AssetsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssetsGenerateReportCreateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -35290,8 +35672,8 @@ func (c *Client) FindingsMetadataCreateWithFormdataBody(ctx context.Context, id 
 
 // FindingsMetadataUpdateWithBody performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request,
 // with any type of body and a specified content type.
-func (c *Client) FindingsMetadataUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindingsMetadataUpdateRequestWithBody(c.Server, id, contentType, body)
+func (c *Client) FindingsMetadataUpdateWithBody(ctx context.Context, id int, params *FindingsMetadataUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindingsMetadataUpdateRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -35304,8 +35686,8 @@ func (c *Client) FindingsMetadataUpdateWithBody(ctx context.Context, id int, con
 
 // FindingsMetadataUpdate performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-func (c *Client) FindingsMetadataUpdate(ctx context.Context, id int, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindingsMetadataUpdateRequest(c.Server, id, body)
+func (c *Client) FindingsMetadataUpdate(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindingsMetadataUpdateRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -35318,8 +35700,8 @@ func (c *Client) FindingsMetadataUpdate(ctx context.Context, id int, body Findin
 
 // FindingsMetadataUpdateWithFormdataBody performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-func (c *Client) FindingsMetadataUpdateWithFormdataBody(ctx context.Context, id int, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindingsMetadataUpdateRequestWithFormdataBody(c.Server, id, body)
+func (c *Client) FindingsMetadataUpdateWithFormdataBody(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindingsMetadataUpdateRequestWithFormdataBody(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -39685,6 +40067,10 @@ func (c *Client) ProductTypesGenerateReportCreateWithFormdataBody(ctx context.Co
 }
 
 // ProductsList performs a GET /api/v2/products/ (the `ProductsList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsList(ctx context.Context, params *ProductsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsListRequest(c.Server, params)
 	if err != nil {
@@ -39699,6 +40085,10 @@ func (c *Client) ProductsList(ctx context.Context, params *ProductsListParams, r
 
 // ProductsCreateWithBody performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -39713,6 +40103,10 @@ func (c *Client) ProductsCreateWithBody(ctx context.Context, contentType string,
 
 // ProductsCreate performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsCreate(ctx context.Context, body ProductsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsCreateRequest(c.Server, body)
 	if err != nil {
@@ -39727,6 +40121,10 @@ func (c *Client) ProductsCreate(ctx context.Context, body ProductsCreateJSONRequ
 
 // ProductsCreateWithFormdataBody performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsCreateWithFormdataBody(ctx context.Context, body ProductsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -39740,6 +40138,10 @@ func (c *Client) ProductsCreateWithFormdataBody(ctx context.Context, body Produc
 }
 
 // ProductsDestroy performs a DELETE /api/v2/products/{id}/ (the `ProductsDestroy` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -39753,6 +40155,10 @@ func (c *Client) ProductsDestroy(ctx context.Context, id int, reqEditors ...Requ
 }
 
 // ProductsRetrieve performs a GET /api/v2/products/{id}/ (the `ProductsRetrieve` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsRetrieve(ctx context.Context, id int, params *ProductsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -39767,6 +40173,10 @@ func (c *Client) ProductsRetrieve(ctx context.Context, id int, params *ProductsR
 
 // ProductsPartialUpdateWithBody performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -39781,6 +40191,10 @@ func (c *Client) ProductsPartialUpdateWithBody(ctx context.Context, id int, cont
 
 // ProductsPartialUpdate performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsPartialUpdate(ctx context.Context, id int, body ProductsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -39795,6 +40209,10 @@ func (c *Client) ProductsPartialUpdate(ctx context.Context, id int, body Product
 
 // ProductsPartialUpdateWithFormdataBody performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsPartialUpdateWithFormdataBody(ctx context.Context, id int, body ProductsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -39809,6 +40227,10 @@ func (c *Client) ProductsPartialUpdateWithFormdataBody(ctx context.Context, id i
 
 // ProductsUpdateWithBody performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -39823,6 +40245,10 @@ func (c *Client) ProductsUpdateWithBody(ctx context.Context, id int, contentType
 
 // ProductsUpdate performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsUpdate(ctx context.Context, id int, body ProductsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -39837,6 +40263,10 @@ func (c *Client) ProductsUpdate(ctx context.Context, id int, body ProductsUpdate
 
 // ProductsUpdateWithFormdataBody performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsUpdateWithFormdataBody(ctx context.Context, id int, body ProductsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -39849,7 +40279,28 @@ func (c *Client) ProductsUpdateWithFormdataBody(ctx context.Context, id int, bod
 	return c.Client.Do(req)
 }
 
+// ProductsClearDupeDeleteHoldCreate performs a POST /api/v2/products/{id}/clear_dupe_delete_hold/ (the `ProductsClearDupeDeleteHoldCreate` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+func (c *Client) ProductsClearDupeDeleteHoldCreate(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProductsClearDupeDeleteHoldCreateRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProductsDeletePreviewList performs a GET /api/v2/products/{id}/delete_preview/ (the `ProductsDeletePreviewList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsDeletePreviewList(ctx context.Context, id int, params *ProductsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsDeletePreviewListRequest(c.Server, id, params)
 	if err != nil {
@@ -39864,6 +40315,10 @@ func (c *Client) ProductsDeletePreviewList(ctx context.Context, id int, params *
 
 // ProductsGenerateReportCreateWithBody performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsGenerateReportCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsGenerateReportCreateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -39878,6 +40333,10 @@ func (c *Client) ProductsGenerateReportCreateWithBody(ctx context.Context, id in
 
 // ProductsGenerateReportCreate performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsGenerateReportCreate(ctx context.Context, id int, body ProductsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsGenerateReportCreateRequest(c.Server, id, body)
 	if err != nil {
@@ -39892,6 +40351,10 @@ func (c *Client) ProductsGenerateReportCreate(ctx context.Context, id int, body 
 
 // ProductsGenerateReportCreateWithFormdataBody performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *Client) ProductsGenerateReportCreateWithFormdataBody(ctx context.Context, id int, body ProductsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProductsGenerateReportCreateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -44394,6 +44857,18 @@ func NewAssetsListRequest(server string, params *AssetsListParams) (*http.Reques
 
 		}
 
+		if params.DupeDeleteHeld != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dupe_delete_held", *params.DupeDeleteHeld, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ExternalAudience != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_audience", *params.ExternalAudience, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -44990,6 +45465,40 @@ func NewAssetsUpdateRequestWithBody(server string, id int, contentType string, b
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAssetsClearDupeDeleteHoldCreateRequest constructs an http.Request for the AssetsClearDupeDeleteHoldCreate method
+func NewAssetsClearDupeDeleteHoldCreateRequest(server string, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v2/assets/" + pathParam0 + "/clear_dupe_delete_hold/"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -46285,7 +46794,7 @@ func NewEndpointStatusListRequest(server string, params *EndpointStatusListParam
 
 		if params.MitigatedBy != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mitigated_by", *params.MitigatedBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mitigated_by", *params.MitigatedBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -48429,6 +48938,42 @@ func NewExportManifestRetrieveRequest(server string, params *ExportManifestRetri
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AuditHistory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "audit_history", *params.AuditHistory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIssues != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_issues", *params.ExternalIssues, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FileCounts != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file_counts", *params.FileCounts, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Format != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -48441,9 +48986,45 @@ func NewExportManifestRetrieveRequest(server string, params *ExportManifestRetri
 
 		}
 
+		if params.ImportHistory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "import_history", *params.ImportHistory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Jira != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "jira", *params.Jira, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.MaxFileBytes != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_file_bytes", *params.MaxFileBytes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductExtras != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_extras", *params.ProductExtras, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -48502,6 +49083,30 @@ func NewExportProductsRetrieveRequest(server string, id int, params *ExportProdu
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AuditHistory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "audit_history", *params.AuditHistory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIssues != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_issues", *params.ExternalIssues, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Format != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -48514,9 +49119,45 @@ func NewExportProductsRetrieveRequest(server string, id int, params *ExportProdu
 
 		}
 
+		if params.ImportHistory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "import_history", *params.ImportHistory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Jira != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "jira", *params.Jira, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.MaxFileBytes != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max_file_bytes", *params.MaxFileBytes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProductExtras != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "product_extras", *params.ProductExtras, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -49098,6 +49739,30 @@ func NewFindingsListRequest(server string, params *FindingsListParams) (*http.Re
 
 		}
 
+		if params.ArchiveBatch != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archive_batch", *params.ArchiveBatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ArchivedAt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived_at", *params.ArchivedAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ComponentName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "component_name", *params.ComponentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -49317,6 +49982,18 @@ func NewFindingsListRequest(server string, params *FindingsListParams) (*http.Re
 		if params.Endpoints != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "endpoints", *params.Endpoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Engagement != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "engagement", *params.Engagement, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -49905,6 +50582,30 @@ func NewFindingsListRequest(server string, params *FindingsListParams) (*http.Re
 		if params.Prefetch != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "prefetch", *params.Prefetch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProdType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "prod_type", *params.ProdType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Product != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "product", *params.Product, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -50605,6 +51306,30 @@ func NewFindingsAcceptRisksCreateRequestWithBody(server string, params *Findings
 
 		}
 
+		if params.ArchiveBatch != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archive_batch", *params.ArchiveBatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ArchivedAt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived_at", *params.ArchivedAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ComponentName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "component_name", *params.ComponentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -50824,6 +51549,18 @@ func NewFindingsAcceptRisksCreateRequestWithBody(server string, params *Findings
 		if params.Endpoints != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "endpoints", *params.Endpoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Engagement != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "engagement", *params.Engagement, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -51400,6 +52137,30 @@ func NewFindingsAcceptRisksCreateRequestWithBody(server string, params *Findings
 		if params.PlannedRemediationVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "planned_remediation_version", *params.PlannedRemediationVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProdType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "prod_type", *params.ProdType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Product != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "product", *params.Product, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -52623,7 +53384,7 @@ func NewFindingsMetadataDestroyRequest(server string, id int, params *FindingsMe
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
 			for _, qp := range strings.Split(queryFrag, "&") {
@@ -52738,29 +53499,29 @@ func NewFindingsMetadataCreateRequestWithBody(server string, id int, contentType
 }
 
 // NewFindingsMetadataUpdateRequest calls the generic FindingsMetadataUpdate builder with application/json body
-func NewFindingsMetadataUpdateRequest(server string, id int, body FindingsMetadataUpdateJSONRequestBody) (*http.Request, error) {
+func NewFindingsMetadataUpdateRequest(server string, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewFindingsMetadataUpdateRequestWithBody(server, id, "application/json", bodyReader)
+	return NewFindingsMetadataUpdateRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewFindingsMetadataUpdateRequestWithFormdataBody calls the generic FindingsMetadataUpdate builder with application/x-www-form-urlencoded body
-func NewFindingsMetadataUpdateRequestWithFormdataBody(server string, id int, body FindingsMetadataUpdateFormdataRequestBody) (*http.Request, error) {
+func NewFindingsMetadataUpdateRequestWithFormdataBody(server string, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateFormdataRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	bodyStr, err := runtime.MarshalForm(body, nil)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewFindingsMetadataUpdateRequestWithBody(server, id, "application/x-www-form-urlencoded", bodyReader)
+	return NewFindingsMetadataUpdateRequestWithBody(server, id, params, "application/x-www-form-urlencoded", bodyReader)
 }
 
 // NewFindingsMetadataUpdateRequestWithBody constructs an http.Request for the FindingsMetadataUpdate method, with any body, and a specified content type
-func NewFindingsMetadataUpdateRequestWithBody(server string, id int, contentType string, body io.Reader) (*http.Request, error) {
+func NewFindingsMetadataUpdateRequestWithBody(server string, id int, params *FindingsMetadataUpdateParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -52783,6 +53544,29 @@ func NewFindingsMetadataUpdateRequestWithBody(server string, id int, contentType
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -64639,6 +65423,18 @@ func NewProductsListRequest(server string, params *ProductsListParams) (*http.Re
 
 		}
 
+		if params.DupeDeleteHeld != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "dupe_delete_held", *params.DupeDeleteHeld, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ExternalAudience != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_audience", *params.ExternalAudience, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -65259,6 +66055,40 @@ func NewProductsUpdateRequestWithBody(server string, id int, contentType string,
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProductsClearDupeDeleteHoldCreateRequest constructs an http.Request for the ProductsClearDupeDeleteHoldCreate method
+func NewProductsClearDupeDeleteHoldCreateRequest(server string, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v2/products/" + pathParam0 + "/clear_dupe_delete_hold/"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -75408,29 +76238,53 @@ type ClientWithResponsesInterface interface {
 
 	// AssetsListWithResponse performs a GET /api/v2/assets/ (the `AssetsList` operationId) request.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsListWithResponse(ctx context.Context, params *AssetsListParams, reqEditors ...RequestEditorFn) (*AssetsListResponse, error)
 
 	// AssetsCreateWithBodyWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error)
 
 	// AssetsCreateWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsCreateWithResponse(ctx context.Context, body AssetsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error)
 
 	// AssetsCreateWithFormdataBodyWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsCreateWithFormdataBodyWithResponse(ctx context.Context, body AssetsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error)
 
 	// AssetsDestroyWithResponse performs a DELETE /api/v2/assets/{id}/ (the `AssetsDestroy` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*AssetsDestroyResponse, error)
 
 	// AssetsRetrieveWithResponse performs a GET /api/v2/assets/{id}/ (the `AssetsRetrieve` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsRetrieveWithResponse(ctx context.Context, id int, params *AssetsRetrieveParams, reqEditors ...RequestEditorFn) (*AssetsRetrieveResponse, error)
@@ -75438,32 +76292,69 @@ type ClientWithResponsesInterface interface {
 	// AssetsPartialUpdateWithBodyWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error)
 
 	// AssetsPartialUpdateWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsPartialUpdateWithResponse(ctx context.Context, id int, body AssetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error)
 
 	// AssetsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error)
 
 	// AssetsUpdateWithBodyWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error)
 
 	// AssetsUpdateWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsUpdateWithResponse(ctx context.Context, id int, body AssetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error)
 
 	// AssetsUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error)
 
+	// AssetsClearDupeDeleteHoldCreateWithResponse performs a POST /api/v2/assets/{id}/clear_dupe_delete_hold/ (the `AssetsClearDupeDeleteHoldCreate` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AssetsClearDupeDeleteHoldCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*AssetsClearDupeDeleteHoldCreateResponse, error)
+
 	// AssetsDeletePreviewListWithResponse performs a GET /api/v2/assets/{id}/delete_preview/ (the `AssetsDeletePreviewList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsDeletePreviewListWithResponse(ctx context.Context, id int, params *AssetsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*AssetsDeletePreviewListResponse, error)
@@ -75471,15 +76362,27 @@ type ClientWithResponsesInterface interface {
 	// AssetsGenerateReportCreateWithBodyWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	AssetsGenerateReportCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error)
 
 	// AssetsGenerateReportCreateWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsGenerateReportCreateWithResponse(ctx context.Context, id int, body AssetsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error)
 
 	// AssetsGenerateReportCreateWithFormdataBodyWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	AssetsGenerateReportCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error)
 
 	// CeleryQueueDetailsListWithResponse Get per-task breakdown of the Celery queue
@@ -76189,15 +77092,15 @@ type ClientWithResponsesInterface interface {
 	// with any type of body and a specified content type.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	FindingsMetadataUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
+	FindingsMetadataUpdateWithBodyWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
 
 	// FindingsMetadataUpdateWithResponse performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	FindingsMetadataUpdateWithResponse(ctx context.Context, id int, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
+	FindingsMetadataUpdateWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
 
 	// FindingsMetadataUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	FindingsMetadataUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
+	FindingsMetadataUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error)
 
 	// FindingsNotesRetrieveWithResponse performs a GET /api/v2/findings/{id}/notes/ (the `FindingsNotesRetrieve` operationId) request.
 	//
@@ -77783,29 +78686,53 @@ type ClientWithResponsesInterface interface {
 
 	// ProductsListWithResponse performs a GET /api/v2/products/ (the `ProductsList` operationId) request.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsListWithResponse(ctx context.Context, params *ProductsListParams, reqEditors ...RequestEditorFn) (*ProductsListResponse, error)
 
 	// ProductsCreateWithBodyWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error)
 
 	// ProductsCreateWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsCreateWithResponse(ctx context.Context, body ProductsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error)
 
 	// ProductsCreateWithFormdataBodyWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsCreateWithFormdataBodyWithResponse(ctx context.Context, body ProductsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error)
 
 	// ProductsDestroyWithResponse performs a DELETE /api/v2/products/{id}/ (the `ProductsDestroy` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProductsDestroyResponse, error)
 
 	// ProductsRetrieveWithResponse performs a GET /api/v2/products/{id}/ (the `ProductsRetrieve` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsRetrieveWithResponse(ctx context.Context, id int, params *ProductsRetrieveParams, reqEditors ...RequestEditorFn) (*ProductsRetrieveResponse, error)
@@ -77813,32 +78740,69 @@ type ClientWithResponsesInterface interface {
 	// ProductsPartialUpdateWithBodyWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error)
 
 	// ProductsPartialUpdateWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsPartialUpdateWithResponse(ctx context.Context, id int, body ProductsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error)
 
 	// ProductsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error)
 
 	// ProductsUpdateWithBodyWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error)
 
 	// ProductsUpdateWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsUpdateWithResponse(ctx context.Context, id int, body ProductsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error)
 
 	// ProductsUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error)
 
+	// ProductsClearDupeDeleteHoldCreateWithResponse performs a POST /api/v2/products/{id}/clear_dupe_delete_hold/ (the `ProductsClearDupeDeleteHoldCreate` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProductsClearDupeDeleteHoldCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProductsClearDupeDeleteHoldCreateResponse, error)
+
 	// ProductsDeletePreviewListWithResponse performs a GET /api/v2/products/{id}/delete_preview/ (the `ProductsDeletePreviewList` operationId) request.
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsDeletePreviewListWithResponse(ctx context.Context, id int, params *ProductsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*ProductsDeletePreviewListResponse, error)
@@ -77846,15 +78810,27 @@ type ClientWithResponsesInterface interface {
 	// ProductsGenerateReportCreateWithBodyWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	ProductsGenerateReportCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error)
 
 	// ProductsGenerateReportCreateWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsGenerateReportCreateWithResponse(ctx context.Context, id int, body ProductsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error)
 
 	// ProductsGenerateReportCreateWithFormdataBodyWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+	//
+	// Shared by the product and asset viewsets, so every mount of either one carries it.
 	ProductsGenerateReportCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error)
 
 	// RegulationsListWithResponse performs a GET /api/v2/regulations/ (the `RegulationsList` operationId) request.
@@ -79967,6 +80943,40 @@ func (r AssetsUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AssetsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AssetsClearDupeDeleteHoldCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r AssetsClearDupeDeleteHoldCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AssetsClearDupeDeleteHoldCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssetsClearDupeDeleteHoldCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AssetsClearDupeDeleteHoldCreateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -83617,13 +84627,13 @@ func (r FindingsTagsRetrieveResponse) ContentType() string {
 type FindingsTagsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *Tag
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Tag
 }
 
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r FindingsTagsCreateResponse) GetJSON201() *Tag {
-	return r.JSON201
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FindingsTagsCreateResponse) GetJSON200() *Tag {
+	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
@@ -90082,6 +91092,40 @@ func (r ProductsUpdateResponse) ContentType() string {
 	return ""
 }
 
+type ProductsClearDupeDeleteHoldCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProductsClearDupeDeleteHoldCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProductsClearDupeDeleteHoldCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProductsClearDupeDeleteHoldCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProductsClearDupeDeleteHoldCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProductsDeletePreviewListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -95675,6 +96719,10 @@ func (c *ClientWithResponses) AssetApiScanConfigurationsDeletePreviewListWithRes
 
 // AssetsListWithResponse performs a GET /api/v2/assets/ (the `AssetsList` operationId) request.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsListWithResponse(ctx context.Context, params *AssetsListParams, reqEditors ...RequestEditorFn) (*AssetsListResponse, error) {
 	rsp, err := c.AssetsList(ctx, params, reqEditors...)
@@ -95687,6 +96735,10 @@ func (c *ClientWithResponses) AssetsListWithResponse(ctx context.Context, params
 // AssetsCreateWithBodyWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error) {
 	rsp, err := c.AssetsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -95698,6 +96750,10 @@ func (c *ClientWithResponses) AssetsCreateWithBodyWithResponse(ctx context.Conte
 
 // AssetsCreateWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsCreateWithResponse(ctx context.Context, body AssetsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error) {
 	rsp, err := c.AssetsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -95708,6 +96764,10 @@ func (c *ClientWithResponses) AssetsCreateWithResponse(ctx context.Context, body
 
 // AssetsCreateWithFormdataBodyWithResponse performs a POST /api/v2/assets/ (the `AssetsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsCreateWithFormdataBodyWithResponse(ctx context.Context, body AssetsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsCreateResponse, error) {
 	rsp, err := c.AssetsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -95717,6 +96777,10 @@ func (c *ClientWithResponses) AssetsCreateWithFormdataBodyWithResponse(ctx conte
 }
 
 // AssetsDestroyWithResponse performs a DELETE /api/v2/assets/{id}/ (the `AssetsDestroy` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*AssetsDestroyResponse, error) {
@@ -95728,6 +96792,10 @@ func (c *ClientWithResponses) AssetsDestroyWithResponse(ctx context.Context, id 
 }
 
 // AssetsRetrieveWithResponse performs a GET /api/v2/assets/{id}/ (the `AssetsRetrieve` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsRetrieveWithResponse(ctx context.Context, id int, params *AssetsRetrieveParams, reqEditors ...RequestEditorFn) (*AssetsRetrieveResponse, error) {
@@ -95741,6 +96809,10 @@ func (c *ClientWithResponses) AssetsRetrieveWithResponse(ctx context.Context, id
 // AssetsPartialUpdateWithBodyWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error) {
 	rsp, err := c.AssetsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -95752,6 +96824,10 @@ func (c *ClientWithResponses) AssetsPartialUpdateWithBodyWithResponse(ctx contex
 
 // AssetsPartialUpdateWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsPartialUpdateWithResponse(ctx context.Context, id int, body AssetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error) {
 	rsp, err := c.AssetsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -95762,6 +96838,10 @@ func (c *ClientWithResponses) AssetsPartialUpdateWithResponse(ctx context.Contex
 
 // AssetsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/v2/assets/{id}/ (the `AssetsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsPartialUpdateResponse, error) {
 	rsp, err := c.AssetsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -95772,6 +96852,10 @@ func (c *ClientWithResponses) AssetsPartialUpdateWithFormdataBodyWithResponse(ct
 
 // AssetsUpdateWithBodyWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error) {
@@ -95784,6 +96868,10 @@ func (c *ClientWithResponses) AssetsUpdateWithBodyWithResponse(ctx context.Conte
 
 // AssetsUpdateWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsUpdateWithResponse(ctx context.Context, id int, body AssetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error) {
 	rsp, err := c.AssetsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -95794,6 +96882,10 @@ func (c *ClientWithResponses) AssetsUpdateWithResponse(ctx context.Context, id i
 
 // AssetsUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/assets/{id}/ (the `AssetsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsUpdateResponse, error) {
 	rsp, err := c.AssetsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -95802,7 +96894,26 @@ func (c *ClientWithResponses) AssetsUpdateWithFormdataBodyWithResponse(ctx conte
 	return ParseAssetsUpdateResponse(rsp)
 }
 
+// AssetsClearDupeDeleteHoldCreateWithResponse performs a POST /api/v2/assets/{id}/clear_dupe_delete_hold/ (the `AssetsClearDupeDeleteHoldCreate` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AssetsClearDupeDeleteHoldCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*AssetsClearDupeDeleteHoldCreateResponse, error) {
+	rsp, err := c.AssetsClearDupeDeleteHoldCreate(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssetsClearDupeDeleteHoldCreateResponse(rsp)
+}
+
 // AssetsDeletePreviewListWithResponse performs a GET /api/v2/assets/{id}/delete_preview/ (the `AssetsDeletePreviewList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsDeletePreviewListWithResponse(ctx context.Context, id int, params *AssetsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*AssetsDeletePreviewListResponse, error) {
@@ -95816,6 +96927,10 @@ func (c *ClientWithResponses) AssetsDeletePreviewListWithResponse(ctx context.Co
 // AssetsGenerateReportCreateWithBodyWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AssetsGenerateReportCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error) {
 	rsp, err := c.AssetsGenerateReportCreateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -95827,6 +96942,10 @@ func (c *ClientWithResponses) AssetsGenerateReportCreateWithBodyWithResponse(ctx
 
 // AssetsGenerateReportCreateWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsGenerateReportCreateWithResponse(ctx context.Context, id int, body AssetsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error) {
 	rsp, err := c.AssetsGenerateReportCreate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -95837,6 +96956,10 @@ func (c *ClientWithResponses) AssetsGenerateReportCreateWithResponse(ctx context
 
 // AssetsGenerateReportCreateWithFormdataBodyWithResponse performs a POST /api/v2/assets/{id}/generate_report/ (the `AssetsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) AssetsGenerateReportCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body AssetsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*AssetsGenerateReportCreateResponse, error) {
 	rsp, err := c.AssetsGenerateReportCreateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -97368,8 +98491,8 @@ func (c *ClientWithResponses) FindingsMetadataCreateWithFormdataBodyWithResponse
 // with any type of body and a specified content type.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) FindingsMetadataUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
-	rsp, err := c.FindingsMetadataUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) FindingsMetadataUpdateWithBodyWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
+	rsp, err := c.FindingsMetadataUpdateWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -97378,8 +98501,8 @@ func (c *ClientWithResponses) FindingsMetadataUpdateWithBodyWithResponse(ctx con
 
 // FindingsMetadataUpdateWithResponse performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) FindingsMetadataUpdateWithResponse(ctx context.Context, id int, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
-	rsp, err := c.FindingsMetadataUpdate(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) FindingsMetadataUpdateWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
+	rsp, err := c.FindingsMetadataUpdate(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -97388,8 +98511,8 @@ func (c *ClientWithResponses) FindingsMetadataUpdateWithResponse(ctx context.Con
 
 // FindingsMetadataUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/findings/{id}/metadata/ (the `FindingsMetadataUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) FindingsMetadataUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
-	rsp, err := c.FindingsMetadataUpdateWithFormdataBody(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) FindingsMetadataUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, params *FindingsMetadataUpdateParams, body FindingsMetadataUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FindingsMetadataUpdateResponse, error) {
+	rsp, err := c.FindingsMetadataUpdateWithFormdataBody(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -100840,6 +101963,10 @@ func (c *ClientWithResponses) ProductTypesGenerateReportCreateWithFormdataBodyWi
 
 // ProductsListWithResponse performs a GET /api/v2/products/ (the `ProductsList` operationId) request.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsListWithResponse(ctx context.Context, params *ProductsListParams, reqEditors ...RequestEditorFn) (*ProductsListResponse, error) {
 	rsp, err := c.ProductsList(ctx, params, reqEditors...)
@@ -100852,6 +101979,10 @@ func (c *ClientWithResponses) ProductsListWithResponse(ctx context.Context, para
 // ProductsCreateWithBodyWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error) {
 	rsp, err := c.ProductsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -100863,6 +101994,10 @@ func (c *ClientWithResponses) ProductsCreateWithBodyWithResponse(ctx context.Con
 
 // ProductsCreateWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsCreateWithResponse(ctx context.Context, body ProductsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error) {
 	rsp, err := c.ProductsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -100873,6 +102008,10 @@ func (c *ClientWithResponses) ProductsCreateWithResponse(ctx context.Context, bo
 
 // ProductsCreateWithFormdataBodyWithResponse performs a POST /api/v2/products/ (the `ProductsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsCreateWithFormdataBodyWithResponse(ctx context.Context, body ProductsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsCreateResponse, error) {
 	rsp, err := c.ProductsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -100882,6 +102021,10 @@ func (c *ClientWithResponses) ProductsCreateWithFormdataBodyWithResponse(ctx con
 }
 
 // ProductsDestroyWithResponse performs a DELETE /api/v2/products/{id}/ (the `ProductsDestroy` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProductsDestroyResponse, error) {
@@ -100893,6 +102036,10 @@ func (c *ClientWithResponses) ProductsDestroyWithResponse(ctx context.Context, i
 }
 
 // ProductsRetrieveWithResponse performs a GET /api/v2/products/{id}/ (the `ProductsRetrieve` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsRetrieveWithResponse(ctx context.Context, id int, params *ProductsRetrieveParams, reqEditors ...RequestEditorFn) (*ProductsRetrieveResponse, error) {
@@ -100906,6 +102053,10 @@ func (c *ClientWithResponses) ProductsRetrieveWithResponse(ctx context.Context, 
 // ProductsPartialUpdateWithBodyWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error) {
 	rsp, err := c.ProductsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -100917,6 +102068,10 @@ func (c *ClientWithResponses) ProductsPartialUpdateWithBodyWithResponse(ctx cont
 
 // ProductsPartialUpdateWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsPartialUpdateWithResponse(ctx context.Context, id int, body ProductsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error) {
 	rsp, err := c.ProductsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -100927,6 +102082,10 @@ func (c *ClientWithResponses) ProductsPartialUpdateWithResponse(ctx context.Cont
 
 // ProductsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/v2/products/{id}/ (the `ProductsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsPartialUpdateResponse, error) {
 	rsp, err := c.ProductsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -100937,6 +102096,10 @@ func (c *ClientWithResponses) ProductsPartialUpdateWithFormdataBodyWithResponse(
 
 // ProductsUpdateWithBodyWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request,
 // with any type of body and a specified content type.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error) {
@@ -100949,6 +102112,10 @@ func (c *ClientWithResponses) ProductsUpdateWithBodyWithResponse(ctx context.Con
 
 // ProductsUpdateWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsUpdateWithResponse(ctx context.Context, id int, body ProductsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error) {
 	rsp, err := c.ProductsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -100959,6 +102126,10 @@ func (c *ClientWithResponses) ProductsUpdateWithResponse(ctx context.Context, id
 
 // ProductsUpdateWithFormdataBodyWithResponse performs a PUT /api/v2/products/{id}/ (the `ProductsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsUpdateResponse, error) {
 	rsp, err := c.ProductsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -100967,7 +102138,26 @@ func (c *ClientWithResponses) ProductsUpdateWithFormdataBodyWithResponse(ctx con
 	return ParseProductsUpdateResponse(rsp)
 }
 
+// ProductsClearDupeDeleteHoldCreateWithResponse performs a POST /api/v2/products/{id}/clear_dupe_delete_hold/ (the `ProductsClearDupeDeleteHoldCreate` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProductsClearDupeDeleteHoldCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProductsClearDupeDeleteHoldCreateResponse, error) {
+	rsp, err := c.ProductsClearDupeDeleteHoldCreate(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProductsClearDupeDeleteHoldCreateResponse(rsp)
+}
+
 // ProductsDeletePreviewListWithResponse performs a GET /api/v2/products/{id}/delete_preview/ (the `ProductsDeletePreviewList` operationId) request.
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsDeletePreviewListWithResponse(ctx context.Context, id int, params *ProductsDeletePreviewListParams, reqEditors ...RequestEditorFn) (*ProductsDeletePreviewListResponse, error) {
@@ -100981,6 +102171,10 @@ func (c *ClientWithResponses) ProductsDeletePreviewListWithResponse(ctx context.
 // ProductsGenerateReportCreateWithBodyWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProductsGenerateReportCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error) {
 	rsp, err := c.ProductsGenerateReportCreateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -100992,6 +102186,10 @@ func (c *ClientWithResponses) ProductsGenerateReportCreateWithBodyWithResponse(c
 
 // ProductsGenerateReportCreateWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsGenerateReportCreateWithResponse(ctx context.Context, id int, body ProductsGenerateReportCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error) {
 	rsp, err := c.ProductsGenerateReportCreate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -101002,6 +102200,10 @@ func (c *ClientWithResponses) ProductsGenerateReportCreateWithResponse(ctx conte
 
 // ProductsGenerateReportCreateWithFormdataBodyWithResponse performs a POST /api/v2/products/{id}/generate_report/ (the `ProductsGenerateReportCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// POST <asset or product>/{id}/clear_dupe_delete_hold/: let Delete Duplicates remove the asset's duplicates again.
+//
+// Shared by the product and asset viewsets, so every mount of either one carries it.
 func (c *ClientWithResponses) ProductsGenerateReportCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body ProductsGenerateReportCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProductsGenerateReportCreateResponse, error) {
 	rsp, err := c.ProductsGenerateReportCreateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -104235,6 +105437,22 @@ func ParseAssetsUpdateResponse(rsp *http.Response) (*AssetsUpdateResponse, error
 	return response, nil
 }
 
+// ParseAssetsClearDupeDeleteHoldCreateResponse parses an HTTP response from a AssetsClearDupeDeleteHoldCreateWithResponse call
+func ParseAssetsClearDupeDeleteHoldCreateResponse(rsp *http.Response) (*AssetsClearDupeDeleteHoldCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AssetsClearDupeDeleteHoldCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseAssetsDeletePreviewListResponse parses an HTTP response from a AssetsDeletePreviewListWithResponse call
 func ParseAssetsDeletePreviewListResponse(rsp *http.Response) (*AssetsDeletePreviewListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -106500,12 +107718,15 @@ func ParseFindingsTagsCreateResponse(rsp *http.Response) (*FindingsTagsCreateRes
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Tag
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
 
 	}
 
@@ -110474,6 +111695,22 @@ func ParseProductsUpdateResponse(rsp *http.Response) (*ProductsUpdateResponse, e
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseProductsClearDupeDeleteHoldCreateResponse parses an HTTP response from a ProductsClearDupeDeleteHoldCreateWithResponse call
+func ParseProductsClearDupeDeleteHoldCreateResponse(rsp *http.Response) (*ProductsClearDupeDeleteHoldCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProductsClearDupeDeleteHoldCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
