@@ -12,7 +12,7 @@ import (
 // populated by the same reflection engine, so any divergence is a mapping bug.
 func TestAccRiskAcceptanceDataSource(t *testing.T) {
 	t.Parallel()
-	findingId := testAccSeedRiskAcceptanceFinding(t)
+	findingId := testAccSeedFinding(t, "tf-acc-risk-acceptance-ds")
 	name := fmt.Sprintf("test-%s", uniqueId())
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },

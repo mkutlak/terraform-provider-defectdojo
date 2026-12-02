@@ -1,9 +1,7 @@
 package provider
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
@@ -14,7 +12,7 @@ import (
 
 func TestAccRiskAcceptanceResource(t *testing.T) {
 	t.Parallel()
-	findingId := testAccSeedRiskAcceptanceFinding(t)
+	findingId := testAccSeedFinding(t, "tf-acc-risk-acceptance")
 	name := fmt.Sprintf("test-%s", uniqueId())
 	updatedName := fmt.Sprintf("updated-%s", uniqueId())
 	resource.Test(t, resource.TestCase{
@@ -49,22 +47,6 @@ func TestAccRiskAcceptanceResource(t *testing.T) {
 			},
 		},
 	})
-}
-
-// testAccSeedRiskAcceptanceFinding seeds a finding through the live API. A risk acceptance needs at least one finding.
-func testAccSeedRiskAcceptanceFinding(t *testing.T) int {
-	t.Helper()
-	if os.Getenv("TF_ACC") == "" {
-		t.Skip("Acceptance test skipped unless TF_ACC is set (test seeds data via the live API)")
-	}
-	testAccPreCheck(t)
-
-	ctx := context.Background()
-	client, err := testAccClient(ctx)
-	if err != nil {
-		t.Fatalf("could not build API client for test seeding: %v", err)
-	}
-	return seedFinding(t, ctx, client, "tf-acc-risk-acceptance")
 }
 
 func testAccRiskAcceptanceResourceConfig(name string, findingId int, acceptedBy string) string {

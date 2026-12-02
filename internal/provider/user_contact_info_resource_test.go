@@ -37,11 +37,18 @@ func TestAccUserContactInfoResource(t *testing.T) {
 			},
 			// Update and Read testing
 			{
-				Config: testAccUserContactInfoResourceUpdatedConfig(username),
+				Config: testAccUserContactInfoResourceUpdatedConfig(username, `title = "Prof."`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_user_contact_info.test", tfjsonpath.New("title"), knownvalue.StringExact("Prof.")),
 					statecheck.ExpectKnownValue("defectdojo_user_contact_info.test", tfjsonpath.New("phone_number"), knownvalue.StringExact("+0987654321")),
 					statecheck.ExpectKnownValue("defectdojo_user_contact_info.test", tfjsonpath.New("deduplication_execution_mode"), knownvalue.StringExact("sync")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccUserContactInfoResourceUpdatedConfig(username, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_user_contact_info.test", tfjsonpath.New("title"), knownvalue.Null()),
 				},
 			},
 		},
@@ -65,7 +72,7 @@ resource "defectdojo_user_contact_info" "test" {
 `, username)
 }
 
-func testAccUserContactInfoResourceUpdatedConfig(username string) string {
+func testAccUserContactInfoResourceUpdatedConfig(username, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_user" "contactinfo_user" {
@@ -75,9 +82,9 @@ resource "defectdojo_user" "contactinfo_user" {
 }
 resource "defectdojo_user_contact_info" "test" {
   user                         = defectdojo_user.contactinfo_user.id
-  title                        = "Prof."
   phone_number                 = "+0987654321"
   deduplication_execution_mode = "sync"
+  %[2]s
 }
-`, username)
+`, username, extra)
 }

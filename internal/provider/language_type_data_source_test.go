@@ -19,7 +19,7 @@ func TestAccLanguageTypeDataSource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccLanguageTypeResourceConfig(language) + `
+				Config: testAccLanguageTypeResourceConfig(language, "") + `
 data "defectdojo_language_type" "test" {
   id = defectdojo_language_type.test.id
 }

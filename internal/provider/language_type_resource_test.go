@@ -20,7 +20,7 @@ func TestAccLanguageTypeResource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccLanguageTypeResourceConfig(language),
+				Config: testAccLanguageTypeResourceConfig(language, `color = "#3572A5"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_language_type.test", tfjsonpath.New("language"), knownvalue.StringExact(language)),
 				},
@@ -31,20 +31,29 @@ func TestAccLanguageTypeResource(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccLanguageTypeResourceConfig(updatedLanguage),
+				Config: testAccLanguageTypeResourceConfig(updatedLanguage, `color = "#3572A5"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_language_type.test", tfjsonpath.New("language"), knownvalue.StringExact(updatedLanguage)),
+					statecheck.ExpectKnownValue("defectdojo_language_type.test", tfjsonpath.New("color"), knownvalue.StringExact("#3572A5")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccLanguageTypeResourceConfig(updatedLanguage, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_language_type.test", tfjsonpath.New("color"), knownvalue.Null()),
 				},
 			},
 		},
 	})
 }
 
-func testAccLanguageTypeResourceConfig(language string) string {
+func testAccLanguageTypeResourceConfig(language, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_language_type" "test" {
   language = %[1]q
+  %[2]s
 }
-`, language)
+`, language, extra)
 }

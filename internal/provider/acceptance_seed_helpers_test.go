@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 	"testing"
 	"time"
 
@@ -203,4 +204,20 @@ func seedFinding(t *testing.T, ctx context.Context, client *dd.ClientWithRespons
 		t.Fatalf("unexpected response creating seed finding: %d\n%s", findingResp.StatusCode(), findingResp.Body)
 	}
 	return *findingResp.JSON201.Id
+}
+
+// testAccSeedFinding skips the test unless TF_ACC is set. Otherwise it seeds a finding with seedFinding and returns its id.
+func testAccSeedFinding(t *testing.T, prefix string) int {
+	t.Helper()
+	if os.Getenv("TF_ACC") == "" {
+		t.Skip("Acceptance test skipped unless TF_ACC is set (test seeds data via the live API)")
+	}
+	testAccPreCheck(t)
+
+	ctx := context.Background()
+	client, err := testAccClient(ctx)
+	if err != nil {
+		t.Fatalf("could not build API client for test seeding: %v", err)
+	}
+	return seedFinding(t, ctx, client, prefix)
 }

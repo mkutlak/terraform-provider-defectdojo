@@ -61,6 +61,14 @@ func TestAccSlaConfigurationResource(t *testing.T) {
 				Config: testAccSlaConfigurationResourceConfig(updatedName),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_sla_configuration.test", tfjsonpath.New("name"), knownvalue.StringExact(updatedName)),
+					statecheck.ExpectKnownValue("defectdojo_sla_configuration.test", tfjsonpath.New("description"), knownvalue.StringExact("SLA for acceptance tests")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccSlaConfigurationResourceMinimalConfig(updatedName),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_sla_configuration.test", tfjsonpath.New("description"), knownvalue.Null()),
 				},
 			},
 		},
@@ -80,11 +88,12 @@ func testAccSlaConfigurationResourceConfig(name string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_sla_configuration" "test" {
-  name     = %[1]q
-  critical = 7
-  high     = 30
-  medium   = 90
-  low      = 180
+  name        = %[1]q
+  description = "SLA for acceptance tests"
+  critical    = 7
+  high        = 30
+  medium      = 90
+  low         = 180
 }
 `, name)
 }

@@ -13,6 +13,7 @@ import (
 
 func TestAccMetadataResource(t *testing.T) {
 	t.Parallel()
+	findingId := testAccSeedFinding(t, "tf-acc-metadata")
 	productName := fmt.Sprintf("dox-test-repo-%s", uniqueId())
 	metadataName := fmt.Sprintf("dox-meta-%s", uniqueId())
 	resource.Test(t, resource.TestCase{
@@ -22,7 +23,7 @@ func TestAccMetadataResource(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Create and Read testing
 			{
-				Config: testAccMetadataResourceConfig(productName, metadataName, "bar"),
+				Config: testAccMetadataResourceConfig(productName, metadataName, "bar", "product = defectdojo_product.test.id"),
 				// product is Int64 while id is String, so this pair is compared as
 				// flatmap strings; statecheck.CompareValuePairs is type-strict and
 				// reports "271 != 271" for values that are equal but differently typed.
@@ -42,10 +43,19 @@ func TestAccMetadataResource(t *testing.T) {
 			},
 			// Update and Read testing
 			{
-				Config: testAccMetadataResourceConfig(productName, metadataName, "baz"),
+				Config: testAccMetadataResourceConfig(productName, metadataName, "baz", "product = defectdojo_product.test.id"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_metadata.test", tfjsonpath.New("name"), knownvalue.StringExact(metadataName)),
 					statecheck.ExpectKnownValue("defectdojo_metadata.test", tfjsonpath.New("value"), knownvalue.StringExact("baz")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			// Metadata needs a parent, so the entry moves to a finding.
+			{
+				Config: testAccMetadataResourceConfig(productName, metadataName, "baz", fmt.Sprintf("finding = %d", findingId)),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_metadata.test", tfjsonpath.New("product"), knownvalue.Null()),
+					statecheck.ExpectKnownValue("defectdojo_metadata.test", tfjsonpath.New("finding"), knownvalue.Int64Exact(int64(findingId))),
 				},
 			},
 			// Delete testing automatically occurs in TestCase
@@ -110,7 +120,7 @@ func TestAccMetadataDataSource(t *testing.T) {
 	})
 }
 
-func testAccMetadataResourceConfig(productName, metadataName, value string) string {
+func testAccMetadataResourceConfig(productName, metadataName, value, parent string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_product" "test" {
@@ -119,11 +129,11 @@ resource "defectdojo_product" "test" {
   product_type_id = 1
 }
 resource "defectdojo_metadata" "test" {
-  name    = %[2]q
-  value   = %[3]q
-  product = defectdojo_product.test.id
+  name  = %[2]q
+  value = %[3]q
+  %[4]s
 }
-`, productName, metadataName, value)
+`, productName, metadataName, value, parent)
 }
 
 func testAccMetadataResourceConflictConfig(name string) string {

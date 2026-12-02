@@ -50,6 +50,13 @@ func TestAccUrlResource(t *testing.T) {
 					statecheck.ExpectKnownValue("defectdojo_url.test", tfjsonpath.New("tags"), knownvalue.SetExact([]knownvalue.Check{knownvalue.StringExact("updated")})),
 				},
 			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccUrlResourceHostOnlyConfig(host),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_url.test", tfjsonpath.New("tags"), knownvalue.Null()),
+				},
+			},
 			// Delete testing automatically occurs in TestCase
 		},
 	})

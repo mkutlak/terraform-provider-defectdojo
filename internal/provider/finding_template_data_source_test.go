@@ -19,7 +19,7 @@ func TestAccFindingTemplateDataSource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccFindingTemplateResourceConfig(name) + `
+				Config: testAccFindingTemplateResourceConfig(name, `description = "A test finding template description"`) + `
 data "defectdojo_finding_template" "test" {
   id = defectdojo_finding_template.test.id
 }
