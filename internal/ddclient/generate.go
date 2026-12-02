@@ -16,6 +16,10 @@ package ddclient
 //     writes without quotes: non-string schemas and date/date-time strings.
 //     oapi-codegen v2.8.1 and later rejects such a null. String enum members
 //     keep it as the quoted value "<nil>", which is valid Go.
+//     Also set x-omitempty on each nullable property that is optional or
+//     read-only. Without it, oapi-codegen v2.9.0 and later writes an unset
+//     field as an explicit null. DefectDojo treats an explicit null as a
+//     request to clear the value.
 //  3. Run the oapi-codegen version pinned in go.mod (never a global binary):
 //     go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@<pinned> \
 //     -generate types,client,skip-fmt -package ddclient -o client.gen.go defect_dojo.json

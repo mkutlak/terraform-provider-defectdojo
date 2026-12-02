@@ -101,6 +101,10 @@ dd-spec:
 #      writes without quotes (non-string and date/date-time schemas).
 #      oapi-codegen v2.8.1 and later rejects that null. String enums keep it as
 #      the quoted value "<nil>", which is valid Go.
+#      Also set x-omitempty on each nullable property that is optional or
+#      read-only. Without it, oapi-codegen v2.9.0 and later writes an unset
+#      field as an explicit null.
+#      DefectDojo treats an explicit null as a request to clear the value.
 #   3. Run the go.mod-pinned oapi-codegen (never a global binary) with
 #      -generate types,client,skip-fmt. The raw output does not compile until
 #      step 4 removes the constants of time types.
@@ -120,6 +124,11 @@ def walk(node):
         enum = node.get("enum")
         if isinstance(enum, list) and None in enum and (node.get("type") != "string" or node.get("format") in ("date", "date-time")):
             node["enum"] = [v for v in enum if v is not None]
+        props = node.get("properties")
+        if isinstance(props, dict):
+            for name, prop in props.items():
+                if isinstance(prop, dict) and prop.get("nullable") is True and (prop.get("readOnly") is True or name not in node.get("required", [])):
+                    prop["x-omitempty"] = True
         for v in node.values():
             walk(v)
     elif isinstance(node, list):
