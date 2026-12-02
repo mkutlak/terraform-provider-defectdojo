@@ -25,7 +25,7 @@ func TestAccUserResource(t *testing.T) {
 				Config: testAccUserResourceConfig(username),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("username"), knownvalue.StringExact(username)),
-					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("email"), knownvalue.StringExact("test@example.com")),
+					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("email"), knownvalue.StringExact(username+"@example.com")),
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("first_name"), knownvalue.StringExact("Test")),
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("last_name"), knownvalue.StringExact("User")),
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("is_staff"), knownvalue.Bool(true)),
@@ -48,7 +48,7 @@ func TestAccUserResource(t *testing.T) {
 				},
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("username"), knownvalue.StringExact(updatedUsername)),
-					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("email"), knownvalue.StringExact("updated@example.com")),
+					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("email"), knownvalue.StringExact(updatedUsername+"@example.com")),
 					statecheck.ExpectKnownValue("defectdojo_user.test", tfjsonpath.New("is_staff"), knownvalue.Bool(false)),
 				},
 			},
@@ -70,7 +70,7 @@ func testAccUserResourceConfig(username string) string {
 provider "defectdojo" {}
 resource "defectdojo_user" "test" {
   username   = %[1]q
-  email      = "test@example.com"
+  email      = "%[1]s@example.com"
   first_name = "Test"
   last_name  = "User"
   password   = "TestPassword123!"
@@ -84,7 +84,7 @@ func testAccUserResourceUpdatedConfig(username, password string) string {
 provider "defectdojo" {}
 resource "defectdojo_user" "test" {
   username   = %[1]q
-  email      = "updated@example.com"
+  email      = "%[1]s@example.com"
   first_name = "Updated"
   last_name  = "Name"
   password   = %[2]q

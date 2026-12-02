@@ -60,7 +60,7 @@ func testAccUserContactInfoResourceConfig(username string) string {
 provider "defectdojo" {}
 resource "defectdojo_user" "contactinfo_user" {
   username = %[1]q
-  email    = "contactinfo@example.com"
+  email    = "%[1]s@example.com"
   password = "TestPassword123!"
 }
 resource "defectdojo_user_contact_info" "test" {
@@ -77,7 +77,7 @@ func testAccUserContactInfoResourceUpdatedConfig(username, extra string) string 
 provider "defectdojo" {}
 resource "defectdojo_user" "contactinfo_user" {
   username = %[1]q
-  email    = "contactinfo@example.com"
+  email    = "%[1]s@example.com"
   password = "TestPassword123!"
 }
 resource "defectdojo_user_contact_info" "test" {
