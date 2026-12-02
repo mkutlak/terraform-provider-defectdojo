@@ -2,7 +2,6 @@ package provider
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -100,7 +99,6 @@ func (ddr *engagementPresetDefectdojoResource) createApiCall(ctx context.Context
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		ddr.EngagementPresets = *apiResp.JSON201
 	}
@@ -113,7 +111,6 @@ func (ddr *engagementPresetDefectdojoResource) readApiCall(ctx context.Context, 
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.EngagementPresets = *apiResp.JSON200
 	}
@@ -127,7 +124,6 @@ func (ddr *engagementPresetDefectdojoResource) updateApiCall(ctx context.Context
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.EngagementPresets = *apiResp.JSON200
 	}
@@ -140,7 +136,6 @@ func (ddr *engagementPresetDefectdojoResource) deleteApiCall(ctx context.Context
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 

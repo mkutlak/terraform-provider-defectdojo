@@ -3,7 +3,6 @@ package provider
 import (
 	"context"
 	"errors"
-	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -611,18 +610,16 @@ func (ddr *systemSettingsDefectdojoResource) adoptApiCall(ctx context.Context, c
 	if err != nil {
 		return 0, 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 
 	if apiResp.JSON200 == nil || len(apiResp.JSON200.Results) == 0 || apiResp.JSON200.Results[0].Id == nil {
-		// Unexpected shape: the request succeeded but did not return the
-		// single system_settings row we require. Force a non-200 status
-		// (even if the real status was 200) so the engine's diagnostic
-		// fires and surfaces the raw body for debugging.
-		statusCode := apiResp.StatusCode()
-		if statusCode == 200 {
-			statusCode = 0
+		// Unexpected shape: the response does not hold the single
+		// system_settings row we require.
+		if apiResp.StatusCode() == 200 {
+			// A 200 body can hold slack_token and jira_webhook_secret,
+			// so the error must not show it.
+			return 0, 0, nil, errors.New("the system_settings list response holds no row with an id")
 		}
-		return 0, statusCode, apiResp.Body, nil
+		return 0, apiResp.StatusCode(), apiResp.Body, nil
 	}
 
 	return *apiResp.JSON200.Results[0].Id, apiResp.StatusCode(), apiResp.Body, nil
@@ -638,7 +635,6 @@ func (ddr *systemSettingsDefectdojoResource) readApiCall(ctx context.Context, cl
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 
 	if apiResp.StatusCode() != 200 || apiResp.JSON200 == nil {
 		return apiResp.StatusCode(), apiResp.Body, nil
@@ -684,7 +680,6 @@ func (ddr *systemSettingsDefectdojoResource) updateApiCall(ctx context.Context, 
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.SystemSettings = *apiResp.JSON200
 	}

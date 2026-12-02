@@ -2,7 +2,6 @@ package provider
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -157,7 +156,6 @@ func (ddr *ddTestDefectdojoResource) createApiCall(ctx context.Context, client *
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		// Copy fields from Test back into TestCreate
 		t := apiResp.JSON201
@@ -187,7 +185,6 @@ func (ddr *ddTestDefectdojoResource) readApiCall(ctx context.Context, client *dd
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		t := apiResp.JSON200
 		ddr.Id = t.Id
@@ -219,7 +216,6 @@ func (ddr *ddTestDefectdojoResource) updateApiCall(ctx context.Context, client *
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		t := apiResp.JSON200
 		ddr.Id = t.Id
@@ -250,7 +246,6 @@ func (ddr *ddTestDefectdojoResource) deleteApiCall(ctx context.Context, client *
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 

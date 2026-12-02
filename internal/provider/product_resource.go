@@ -256,7 +256,6 @@ func (ddr *productDefectdojoResource) createApiCall(ctx context.Context, client 
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		ddr.Product = *apiResp.JSON201
 	}
@@ -270,7 +269,6 @@ func (ddr *productDefectdojoResource) readApiCall(ctx context.Context, client *d
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Product = *apiResp.JSON200
 	}
@@ -285,7 +283,6 @@ func (ddr *productDefectdojoResource) updateApiCall(ctx context.Context, client 
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Product = *apiResp.JSON200
 	}
@@ -298,7 +295,6 @@ func (ddr *productDefectdojoResource) deleteApiCall(ctx context.Context, client 
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 

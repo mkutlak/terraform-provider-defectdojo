@@ -99,7 +99,6 @@ func (ddr *metadataDefectdojoResource) createApiCall(ctx context.Context, client
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		ddr.Meta = *apiResp.JSON201
 	}
@@ -113,7 +112,6 @@ func (ddr *metadataDefectdojoResource) readApiCall(ctx context.Context, client *
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Meta = *apiResp.JSON200
 	}
@@ -128,7 +126,6 @@ func (ddr *metadataDefectdojoResource) updateApiCall(ctx context.Context, client
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Meta = *apiResp.JSON200
 	}
@@ -141,7 +138,6 @@ func (ddr *metadataDefectdojoResource) deleteApiCall(ctx context.Context, client
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 
