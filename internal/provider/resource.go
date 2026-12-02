@@ -599,7 +599,7 @@ func populateDefectdojoResource(ctx context.Context, diags *diag.Diagnostics, re
 					intVal, err := strconv.Atoi(strVal)
 
 					if err != nil {
-						diags.AddError("Error converting value", fmt.Sprintf("Could not convert string value %s to *int: %e", strVal, err))
+						diags.AddError("Error converting value", fmt.Sprintf("Could not convert string value %s to int: %s", strVal, err))
 						continue
 					}
 					ddFieldValue.Set(reflect.ValueOf(intVal))
@@ -610,7 +610,7 @@ func populateDefectdojoResource(ctx context.Context, diags *diag.Diagnostics, re
 					str := fieldValue.MethodByName("ValueString").Call(nil)[0].String()
 					num, err := strconv.Atoi(str)
 					if err != nil {
-						diags.AddError("Error converting value", fmt.Sprintf("Could not convert string value %s to *int: %e", str, err))
+						diags.AddError("Error converting value", fmt.Sprintf("Could not convert string value %s to *int: %s", str, err))
 						continue
 					}
 					destVal.Elem().Set(reflect.ValueOf(num))

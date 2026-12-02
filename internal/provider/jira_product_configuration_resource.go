@@ -268,9 +268,12 @@ func (r jiraProductConfigurationResource) Metadata(ctx context.Context, req reso
 
 func (r jiraProductConfigurationResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var productId types.String
-	req.Config.GetAttribute(ctx, path.Root("product_id"), &productId)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("product_id"), &productId)...)
 	var engagementId types.String
-	req.Config.GetAttribute(ctx, path.Root("engagement_id"), &engagementId)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("engagement_id"), &engagementId)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	if productId.IsNull() && engagementId.IsNull() {
 		resp.Diagnostics.AddError("Invalid Resource", "The jira_product_configuration resource is invalid. Either product_id or engagement_id must be set.")
 	}
