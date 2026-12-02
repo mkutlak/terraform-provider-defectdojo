@@ -6,7 +6,6 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -226,7 +225,7 @@ func TestSystemSettingsResourcePopulate(t *testing.T) {
 
 	data := systemSettingsResourceData{}
 	var terraformResource terraformResourceData = &data
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddSettings)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddSettings)
 
 	assert.Equal(t, data.Id.ValueString(), "501")
 
@@ -308,7 +307,7 @@ func TestSystemSettingsResourcePopulate(t *testing.T) {
 
 	// Nil case: every pointer field nil -> every Terraform value null.
 	ddSettingsNil := systemSettingsDefectdojoResource{SystemSettings: dd.SystemSettings{}}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddSettingsNil)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddSettingsNil)
 
 	assert.Equal(t, data.Id.IsNull(), true)
 
@@ -471,7 +470,7 @@ func TestSystemSettingsResource__defectdojoResource(t *testing.T) {
 	ddResource := data.defectdojoResource()
 	ddSettings := ddResource.(*systemSettingsDefectdojoResource)
 	var terraformResource terraformResourceData = &data
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, *ddSettings.AddVulnerabilityIdToJiraLabel, true)
 	assert.Equal(t, *ddSettings.AllowAnonymousSurveyRepsonse, false)
@@ -645,7 +644,7 @@ func TestSystemSettingsResource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := data.defectdojoResource()
 	ddSettings := ddResource.(*systemSettingsDefectdojoResource)
 	var terraformResource terraformResourceData = &data
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	var nilBool *bool
 	var nilString *string

@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -50,7 +49,7 @@ func TestLocationDataSourcePopulate(t *testing.T) {
 
 	locationResource := locationResourceData{}
 	var tfResource terraformResourceData = &locationResource
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddLocation)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddLocation)
 
 	assert.Equal(t, locationResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, locationResource.LocationType.ValueString(), expectedLocationType)
@@ -70,7 +69,7 @@ func TestLocationDataSourcePopulateNils(t *testing.T) {
 	ddLocation := locationDefectdojoResource{
 		Location: dd.Location{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddLocation)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddLocation)
 
 	assert.Equal(t, locationResource.Id.IsNull(), true)
 	assert.Equal(t, locationResource.LocationType.IsNull(), true)
@@ -115,7 +114,7 @@ func TestLocationDataSource__defectdojoResource(t *testing.T) {
 	ddResource := locationResource.defectdojoResource()
 	ddLocation := ddResource.(*locationDefectdojoResource)
 	var tfResource terraformResourceData = &locationResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddResource)
 
 	assert.Equal(t, *ddLocation.LocationType, expectedLocationType)
 	assert.Equal(t, *ddLocation.LocationValue, expectedLocationValue)
@@ -143,7 +142,7 @@ func TestLocationDataSource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := locationResource.defectdojoResource()
 	ddLocation := ddResource.(*locationDefectdojoResource)
 	var tfResource terraformResourceData = &locationResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddResource)
 
 	assert.Equal(t, ddLocation.Id, (*int)(nil))
 	assert.Equal(t, ddLocation.LocationType, nilString)

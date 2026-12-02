@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 	"gotest.tools/v3/assert"
@@ -41,7 +40,7 @@ func TestUserProfileDataSourcePopulate(t *testing.T) {
 
 	profileResource := userProfileResourceData{}
 	var tfResource terraformResourceData = &profileResource
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddUserProfile)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddUserProfile)
 
 	assert.Equal(t, profileResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, profileResource.Username.ValueString(), expectedUsername)
@@ -65,7 +64,7 @@ func TestUserProfileDataSourcePopulateNils(t *testing.T) {
 			Email:    openapi_types.Email("admin@example.com"),
 		},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddUserProfile)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddUserProfile)
 
 	assert.Equal(t, profileResource.Id.IsNull(), true)
 	assert.Equal(t, profileResource.Username.ValueString(), "admin")

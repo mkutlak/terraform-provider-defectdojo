@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -30,7 +29,7 @@ func TestNotificationWebhookResourcePopulate(t *testing.T) {
 	resourceData := notificationWebhookResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "15")
 	assert.Equal(t, resourceData.Name.ValueString(), expectedName)
@@ -49,7 +48,7 @@ func TestNotificationWebhookResourcePopulateDefectdojo(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddWebhook := ddRes.(*notificationWebhookDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, *ddWebhook.Name, "My Webhook")
 	assert.Equal(t, *ddWebhook.Url, "https://hooks.example.com/notify")

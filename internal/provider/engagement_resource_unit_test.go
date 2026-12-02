@@ -87,7 +87,7 @@ func TestEngagementResourcePopulate(t *testing.T) {
 	resourceData := engagementResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.Name.ValueString(), expectedName)
@@ -128,7 +128,7 @@ func TestEngagementResourcePopulateNils(t *testing.T) {
 	resourceData := engagementResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.IsNull(), true)
 	assert.Equal(t, resourceData.Name.IsNull(), true)
@@ -178,7 +178,7 @@ func TestEngagementResourcePopulate_UnionFieldsEmpty(t *testing.T) {
 
 	resourceData := engagementResourceData{}
 	var tfResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Tracker.IsNull(), false)
 	assert.Equal(t, resourceData.Tracker.ValueString(), "")
@@ -204,7 +204,7 @@ func TestEngagementResource_defectdojoResource_UnionFieldsEmpty(t *testing.T) {
 
 	ddRes := resourceData.defectdojoResource()
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	ddEng := ddRes.(*engagementDefectdojoResource)
 	assert.Assert(t, ddEng.Tracker != nil)
@@ -240,7 +240,7 @@ func TestEngagementResource_defectdojoResource_UnionFieldsNull(t *testing.T) {
 
 	ddRes := resourceData.defectdojoResource()
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	ddEng := ddRes.(*engagementDefectdojoResource)
 	assert.Assert(t, ddEng.Tracker == nil)
@@ -268,7 +268,7 @@ func TestEngagementResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddEng := ddRes.(*engagementDefectdojoResource)
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	assert.Equal(t, ddEng.Product, expectedProduct)
 	assert.Equal(t, *ddEng.Name, expectedName)

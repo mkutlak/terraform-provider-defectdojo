@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -38,7 +37,7 @@ func TestEndpointDataSourcePopulate(t *testing.T) {
 
 	resourceData := endpointResourceData{}
 	var tfResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddObj)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddObj)
 
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.Host.ValueString(), expectedHost)
@@ -64,7 +63,7 @@ func TestEndpointDataSource_defectdojoResource(t *testing.T) {
 
 	ddResource := resourceData.defectdojoResource()
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddResource)
 
 	ddObj := ddResource.(*endpointDefectdojoResource)
 	assert.Equal(t, ddObj.Host, expectedHost)

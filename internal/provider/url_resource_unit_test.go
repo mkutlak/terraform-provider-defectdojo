@@ -53,7 +53,7 @@ func TestUrlResourcePopulate(t *testing.T) {
 	urlResource := urlResourceData{}
 	var terraformResource terraformResourceData = &urlResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddUrl)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddUrl)
 	assert.Equal(t, urlResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, urlResource.Host.ValueString(), expectedHost)
 	assert.Equal(t, urlResource.Protocol.ValueString(), expectedProtocol)
@@ -69,7 +69,7 @@ func TestUrlResourcePopulate(t *testing.T) {
 	ddUrl = urlDefectdojoResource{
 		URL: dd.URL{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddUrl)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddUrl)
 
 	nilStringSet := types.SetNull(types.StringType)
 
@@ -106,7 +106,7 @@ func TestUrlResourcePopulateNils(t *testing.T) {
 	ddUrl := urlDefectdojoResource{
 		URL: dd.URL{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddUrl)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddUrl)
 
 	// still all empty/null values after running populate
 	assert.Equal(t, urlResource.Host.ValueString(), "")
@@ -194,7 +194,7 @@ func TestUrlResource__defectdojoResource(t *testing.T) {
 	ddResource := urlResource.defectdojoResource()
 	ddUrl := ddResource.(*urlDefectdojoResource)
 	var terraformResource terraformResourceData = &urlResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddUrl.Host, expectedHost)
 	assert.Equal(t, *ddUrl.Protocol, expectedProtocol)
@@ -241,7 +241,7 @@ func TestUrlResource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := urlResource.defectdojoResource()
 	ddUrl := ddResource.(*urlDefectdojoResource)
 	var terraformResource terraformResourceData = &urlResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddUrl.Id, nilInt)
 	assert.Equal(t, ddUrl.Host, "")
