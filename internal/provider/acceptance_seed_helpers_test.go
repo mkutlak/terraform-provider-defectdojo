@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
+	"time"
 
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 // seededLocation captures the ids and attributes of a URL location seeded via
@@ -125,4 +127,80 @@ func seedUrlLocationWithProduct(t *testing.T, ctx context.Context, client *dd.Cl
 		Path:       path,
 		Port:       port,
 	}
+}
+
+// seedFinding seeds a product, an engagement, a test and a finding through the
+// live DefectDojo API, and returns the finding id. prefix is combined with
+// uniqueId() to derive unique names. Cleanup deletes the product.
+func seedFinding(t *testing.T, ctx context.Context, client *dd.ClientWithResponses, prefix string) int {
+	t.Helper()
+
+	prodResp, err := client.ProductsCreateWithResponse(ctx, dd.ProductsCreateJSONRequestBody{
+		Name:        fmt.Sprintf("%s-%s", prefix, uniqueId()),
+		Description: "finding seed for acceptance tests",
+		ProdType:    1,
+	})
+	if err != nil {
+		t.Fatalf("error creating seed product: %v", err)
+	}
+	if prodResp.JSON201 == nil || prodResp.JSON201.Id == nil {
+		t.Fatalf("unexpected response creating seed product: %d\n%s", prodResp.StatusCode(), prodResp.Body)
+	}
+	productId := *prodResp.JSON201.Id
+	// DefectDojo deletes the engagements, tests and findings of a product together with the product.
+	t.Cleanup(func() {
+		resp, err := client.ProductsDestroy(ctx, productId)
+		if err != nil {
+			t.Errorf("cleanup: error deleting seed product %d: %v", productId, err)
+			return
+		}
+		_ = resp.Body.Close()
+		if resp.StatusCode/100 != 2 && resp.StatusCode != http.StatusNotFound {
+			t.Errorf("cleanup: unexpected status %d deleting seed product %d", resp.StatusCode, productId)
+		}
+	})
+
+	now := time.Now().UTC()
+	engResp, err := client.EngagementsCreateWithResponse(ctx, dd.EngagementsCreateJSONRequestBody{
+		Product:     productId,
+		TargetStart: openapi_types.Date{Time: now},
+		TargetEnd:   openapi_types.Date{Time: now},
+	})
+	if err != nil {
+		t.Fatalf("error creating seed engagement: %v", err)
+	}
+	if engResp.JSON201 == nil || engResp.JSON201.Id == nil {
+		t.Fatalf("unexpected response creating seed engagement: %d\n%s", engResp.StatusCode(), engResp.Body)
+	}
+
+	testResp, err := client.TestsCreateWithResponse(ctx, dd.TestsCreateJSONRequestBody{
+		Engagement:  *engResp.JSON201.Id,
+		TestType:    1,
+		TargetStart: now,
+		TargetEnd:   now,
+	})
+	if err != nil {
+		t.Fatalf("error creating seed test: %v", err)
+	}
+	if testResp.JSON201 == nil || testResp.JSON201.Id == nil {
+		t.Fatalf("unexpected response creating seed test: %d\n%s", testResp.StatusCode(), testResp.Body)
+	}
+
+	findingResp, err := client.FindingsCreateWithResponse(ctx, dd.FindingsCreateJSONRequestBody{
+		Test:              *testResp.JSON201.Id,
+		FoundBy:           []int{1},
+		Title:             fmt.Sprintf("%s-%s", prefix, uniqueId()),
+		Description:       "finding seed for acceptance tests",
+		Severity:          "High",
+		NumericalSeverity: "S1",
+		Active:            true,
+		Verified:          true,
+	})
+	if err != nil {
+		t.Fatalf("error creating seed finding: %v", err)
+	}
+	if findingResp.JSON201 == nil || findingResp.JSON201.Id == nil {
+		t.Fatalf("unexpected response creating seed finding: %d\n%s", findingResp.StatusCode(), findingResp.Body)
+	}
+	return *findingResp.JSON201.Id
 }
