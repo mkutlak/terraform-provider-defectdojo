@@ -3,7 +3,9 @@ package provider
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
+	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
@@ -45,10 +47,13 @@ type providerData struct {
 }
 
 func newClient(ctx context.Context, url string, token string, user string, pass string) (*dd.ClientWithResponses, error) {
+	// shortcut: fixed timeout, add a provider attribute if an operation needs longer
+	httpClient := dd.WithHTTPClient(&http.Client{Timeout: 5 * time.Minute})
+
 	// if we have no api key but we do have a user and password explicitly set,
 	// we can use the API to get the token dynamically instead.
 	if token == "" && user != "" && pass != "" {
-		tokenclient, err := dd.NewClientWithResponses(url)
+		tokenclient, err := dd.NewClientWithResponses(url, httpClient)
 		if err != nil {
 			return nil, fmt.Errorf("error instantiating the client")
 		}
@@ -83,7 +88,7 @@ func newClient(ctx context.Context, url string, token string, user string, pass 
 		return nil, fmt.Errorf("error instantiating the security provider")
 	}
 
-	client, err := dd.NewClientWithResponses(url, dd.WithRequestEditorFn(tokenProvider.Intercept))
+	client, err := dd.NewClientWithResponses(url, httpClient, dd.WithRequestEditorFn(tokenProvider.Intercept))
 	if err != nil {
 		return nil, fmt.Errorf("error instantiating the client")
 	}
