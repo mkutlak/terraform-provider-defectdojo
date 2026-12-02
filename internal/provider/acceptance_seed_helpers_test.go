@@ -3,6 +3,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"testing"
 
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
@@ -51,10 +52,13 @@ func seedUrlLocationWithProduct(t *testing.T, ctx context.Context, client *dd.Cl
 	t.Cleanup(func() {
 		resp, err := client.ProductsDestroy(ctx, productId)
 		if err != nil {
-			t.Logf("cleanup: error deleting seed product %d: %v", productId, err)
+			t.Errorf("cleanup: error deleting seed product %d: %v", productId, err)
 			return
 		}
 		_ = resp.Body.Close()
+		if resp.StatusCode/100 != 2 && resp.StatusCode != http.StatusNotFound {
+			t.Errorf("cleanup: unexpected status %d deleting seed product %d", resp.StatusCode, productId)
+		}
 	})
 
 	// 2. Seed a URL location.
@@ -78,10 +82,13 @@ func seedUrlLocationWithProduct(t *testing.T, ctx context.Context, client *dd.Cl
 	t.Cleanup(func() {
 		resp, err := client.UrlDestroy(ctx, locationId)
 		if err != nil {
-			t.Logf("cleanup: error deleting seed url location %d: %v", locationId, err)
+			t.Errorf("cleanup: error deleting seed url location %d: %v", locationId, err)
 			return
 		}
 		_ = resp.Body.Close()
+		if resp.StatusCode/100 != 2 && resp.StatusCode != http.StatusNotFound {
+			t.Errorf("cleanup: unexpected status %d deleting seed url location %d", resp.StatusCode, locationId)
+		}
 	})
 
 	// 3. Link the location to the product; the pair is what the legacy
@@ -100,10 +107,13 @@ func seedUrlLocationWithProduct(t *testing.T, ctx context.Context, client *dd.Cl
 	t.Cleanup(func() {
 		resp, err := client.LocationProductsDestroy(ctx, linkId)
 		if err != nil {
-			t.Logf("cleanup: error deleting seed location-product link %d: %v", linkId, err)
+			t.Errorf("cleanup: error deleting seed location-product link %d: %v", linkId, err)
 			return
 		}
 		_ = resp.Body.Close()
+		if resp.StatusCode/100 != 2 && resp.StatusCode != http.StatusNotFound {
+			t.Errorf("cleanup: unexpected status %d deleting seed location-product link %d", resp.StatusCode, linkId)
+		}
 	})
 
 	return seededLocation{
