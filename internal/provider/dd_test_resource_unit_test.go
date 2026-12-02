@@ -54,7 +54,7 @@ func TestDDTestResourcePopulate(t *testing.T) {
 	resourceData := ddTestResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.TestType.ValueInt64(), int64(expectedTestType))
@@ -86,7 +86,7 @@ func TestDDTestResourcePopulateNils(t *testing.T) {
 	resourceData := ddTestResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.IsNull(), true)
 	assert.Equal(t, resourceData.TestType.ValueInt64(), int64(0))
@@ -121,7 +121,7 @@ func TestDDTestResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddTest := ddRes.(*ddTestDefectdojoResource)
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	assert.Equal(t, ddTest.TestType, expectedTestType)
 	assert.Equal(t, ddTest.Engagement, expectedEngagement)
@@ -203,7 +203,7 @@ func TestDDTestResourcePopulatePreservesDateOnlyLiteral(t *testing.T) {
 	}
 
 	var tfResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.TargetStart.ValueString(), "2026-07-28")
 	assert.Equal(t, resourceData.TargetEnd.ValueString(), "2031-07-28")
@@ -233,7 +233,7 @@ func TestDDTestResourcePopulateCanonicalisesUnknownLiteral(t *testing.T) {
 	}
 
 	var tfResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.TargetStart.ValueString(), "2026-07-28T00:00:00Z")
 	assert.Equal(t, resourceData.TargetEnd.ValueString(), "2031-07-28")
@@ -264,7 +264,7 @@ func TestDDTestResourcePopulateReportsRealDrift(t *testing.T) {
 	}
 
 	var tfResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.TargetStart.ValueString(), "2030-01-01T00:00:00Z")
 	assert.Equal(t, resourceData.TargetEnd.ValueString(), "2031-07-28")

@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -31,7 +30,7 @@ func TestRiskAcceptanceResourcePopulate(t *testing.T) {
 	resourceData := riskAcceptanceResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "20")
 	assert.Equal(t, resourceData.Name.ValueString(), expectedName)
@@ -65,7 +64,7 @@ func TestRiskAcceptanceResourcePopulateDefectdojo(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddRisk := ddRes.(*riskAcceptanceDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddRisk.Name, "Accept CVE-2023-1234")
 	assert.Equal(t, ddRisk.Owner, 5)

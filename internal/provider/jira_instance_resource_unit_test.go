@@ -44,7 +44,7 @@ func TestJiraInstanceResourcePopulate(t *testing.T) {
 	resourceData := jiraInstanceResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "10")
 	assert.Equal(t, resourceData.Url.ValueString(), expectedUrl)
@@ -77,7 +77,7 @@ func TestJiraInstanceResourcePopulateDefectdojo(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddInstance := ddRes.(*jiraInstanceDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddInstance.Url, "https://jira.example.com")
 	assert.Equal(t, ddInstance.Username, "user")

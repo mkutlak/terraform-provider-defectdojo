@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -55,7 +54,7 @@ func TestJiraProductConfigurationResourcePopulate(t *testing.T) {
 	resourceData := jiraProductConfigurationResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.ProjectKey.ValueString(), expectedProjectKey)
@@ -84,7 +83,7 @@ func TestJiraProductConfigurationResourcePopulateNils(t *testing.T) {
 	resourceData := jiraProductConfigurationResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.IsNull(), true)
 	assert.Equal(t, resourceData.ProjectKey.IsNull(), true)
@@ -125,7 +124,7 @@ func TestJiraProductConfigurationResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddJIRA := ddRes.(*jiraProductConfigurationDefectdojoResource)
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	assert.Equal(t, *ddJIRA.ProjectKey, expectedProjectKey)
 	assert.Equal(t, *ddJIRA.PushAllIssues, expectedPushAllIssues)

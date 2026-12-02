@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -53,7 +52,7 @@ func TestUserContactInfoResourcePopulate(t *testing.T) {
 	resourceData := userContactInfoResourceData{}
 	var terraformResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddResource)
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.User.ValueInt64(), int64(expectedUser))
 	assert.Equal(t, resourceData.Title.ValueString(), expectedTitle)
@@ -79,7 +78,7 @@ func TestUserContactInfoResourcePopulateNils(t *testing.T) {
 
 	resourceData := userContactInfoResourceData{}
 	var terraformResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddResource)
 
 	assert.Equal(t, resourceData.PhoneNumber.IsNull(), true)
 	assert.Equal(t, resourceData.CellNumber.IsNull(), true)
@@ -105,7 +104,7 @@ func TestUserContactInfoResourcePopulate_NumbersEmpty(t *testing.T) {
 
 	resourceData := userContactInfoResourceData{}
 	var terraformResource terraformResourceData = &resourceData
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddResource)
 
 	assert.Equal(t, resourceData.PhoneNumber.IsNull(), false)
 	assert.Equal(t, resourceData.PhoneNumber.ValueString(), "")
@@ -125,7 +124,7 @@ func TestUserContactInfoResource_defectdojoResource_NumbersEmpty(t *testing.T) {
 
 	ddRes := resourceData.defectdojoResource()
 	var terraformResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddRes)
 
 	ddUserContactInfo := ddRes.(*userContactInfoDefectdojoResource)
 	assert.Assert(t, ddUserContactInfo.PhoneNumber != nil)
@@ -153,7 +152,7 @@ func TestUserContactInfoResource_defectdojoResource_NumbersNull(t *testing.T) {
 
 	ddRes := resourceData.defectdojoResource()
 	var terraformResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddRes)
 
 	ddUserContactInfo := ddRes.(*userContactInfoDefectdojoResource)
 	assert.Assert(t, ddUserContactInfo.PhoneNumber == nil)
@@ -176,7 +175,7 @@ func TestUserContactInfoResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddUserContactInfo := ddRes.(*userContactInfoDefectdojoResource)
 	var terraformResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddRes)
 
 	assert.Equal(t, ddUserContactInfo.User, expectedUser)
 	assert.Equal(t, *ddUserContactInfo.Title, expectedTitle)

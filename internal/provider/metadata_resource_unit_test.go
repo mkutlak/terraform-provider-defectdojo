@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -31,7 +30,7 @@ func TestMetadataResourcePopulate(t *testing.T) {
 	metadataResource := metadataResourceData{}
 	var terraformResource terraformResourceData = &metadataResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddMetadata)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddMetadata)
 	assert.Equal(t, metadataResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, metadataResource.Name.ValueString(), expectedName)
 	assert.Equal(t, metadataResource.Value.ValueString(), expectedValue)
@@ -41,7 +40,7 @@ func TestMetadataResourcePopulate(t *testing.T) {
 	ddMetadata = metadataDefectdojoResource{
 		Meta: dd.Meta{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddMetadata)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddMetadata)
 
 	// Name/Value are bare (non-pointer) strings on dd.Meta, so their zero
 	// value is an empty string, not null.
@@ -64,7 +63,7 @@ func TestMetadataResourcePopulateNils(t *testing.T) {
 	ddMetadata := metadataDefectdojoResource{
 		Meta: dd.Meta{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddMetadata)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddMetadata)
 
 	// still all empty/null values after running populate
 	assert.Equal(t, metadataResource.Name.ValueString(), "")
@@ -90,7 +89,7 @@ func TestMetadataResource__defectdojoResource(t *testing.T) {
 	ddResource := metadataResource.defectdojoResource()
 	ddMetadata := ddResource.(*metadataDefectdojoResource)
 	var terraformResource terraformResourceData = &metadataResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddMetadata.Name, expectedName)
 	assert.Equal(t, ddMetadata.Value, expectedValue)
@@ -118,7 +117,7 @@ func TestMetadataResource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := metadataResource.defectdojoResource()
 	ddMetadata := ddResource.(*metadataDefectdojoResource)
 	var terraformResource terraformResourceData = &metadataResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	// Null TF values are skipped by populateDefectdojoResource, so the
 	// underlying dd.Meta fields remain at their zero values.

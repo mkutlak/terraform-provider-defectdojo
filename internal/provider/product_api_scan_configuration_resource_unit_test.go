@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -28,7 +27,7 @@ func TestProductAPIScanConfigurationResourcePopulate(t *testing.T) {
 	resourceData := productAPIScanConfigurationResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "7")
 	assert.Equal(t, resourceData.Product.ValueInt64(), int64(expectedProduct))
@@ -46,7 +45,7 @@ func TestProductAPIScanConfigurationResourcePopulateDefectdojo(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddScan := ddRes.(*productAPIScanConfigurationDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddScan.Product, 1)
 	assert.Equal(t, ddScan.ToolConfiguration, 3)

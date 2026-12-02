@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -34,7 +33,7 @@ func TestLocationProductResourcePopulate(t *testing.T) {
 	resourceData := locationProductResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "5")
 	assert.Equal(t, resourceData.Location.ValueInt64(), int64(expectedLocation))
@@ -47,7 +46,7 @@ func TestLocationProductResourcePopulate(t *testing.T) {
 	ddResource = locationProductDefectdojoResource{
 		LocationProductReference: dd.LocationProductReference{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.IsNull(), true)
 	// Location and Product are bare (non-pointer) ints on the generated
@@ -76,7 +75,7 @@ func TestLocationProductResourcePopulateNils(t *testing.T) {
 	ddResource := locationProductDefectdojoResource{
 		LocationProductReference: dd.LocationProductReference{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	// still all empty/null values after running populate against a zero-value response
 	assert.Equal(t, resourceData.Id.ValueString(), "")
@@ -104,7 +103,7 @@ func TestLocationProductResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddLocationProduct := ddRes.(*locationProductDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddLocationProduct.Location, expectedLocation)
 	assert.Equal(t, ddLocationProduct.Product, expectedProduct)
@@ -140,7 +139,7 @@ func TestLocationProductResource__defectdojoResource_Nulls(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddLocationProduct := ddRes.(*locationProductDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddLocationProduct.Id, nilInt)
 	// Null TF values are skipped by populateDefectdojoResource, so the bare

@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -43,7 +42,7 @@ func TestUserResourcePopulate(t *testing.T) {
 	userResource := userResourceData{}
 	var terraformResource terraformResourceData = &userResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddUser)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddUser)
 	assert.Equal(t, userResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, userResource.Username.ValueString(), expectedUsername)
 	assert.Equal(t, userResource.Email.ValueString(), string(expectedEmail))
@@ -62,7 +61,7 @@ func TestUserResourcePopulateNils(t *testing.T) {
 	userResource := userResourceData{}
 	var terraformResource terraformResourceData = &userResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddUser)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddUser)
 
 	assert.Equal(t, userResource.Username.ValueString(), "")
 	assert.Equal(t, userResource.FirstName.IsNull(), true)
@@ -94,7 +93,7 @@ func TestUserResource__defectdojoResource(t *testing.T) {
 	ddResource := userResource.defectdojoResource()
 	ddUser := ddResource.(*userDefectdojoResource)
 	var terraformResource terraformResourceData = &userResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddUser.Username, expectedUsername)
 	assert.Equal(t, string(ddUser.Email), expectedEmail)

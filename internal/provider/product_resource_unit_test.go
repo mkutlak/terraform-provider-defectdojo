@@ -94,7 +94,7 @@ func TestProductResourcePopulate(t *testing.T) {
 	productResource := productResourceData{}
 	var terraformResource terraformResourceData = &productResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddProduct)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddProduct)
 	assert.Equal(t, productResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, productResource.Description.ValueString(), expectedDescription)
 	assert.Equal(t, productResource.Name.ValueString(), expectedName)
@@ -120,7 +120,7 @@ func TestProductResourcePopulate(t *testing.T) {
 	ddProduct = productDefectdojoResource{
 		Product: dd.Product{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddProduct)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddProduct)
 
 	nilStringSet := types.SetNull(types.StringType)
 	nilInt64Set := types.SetNull(types.Int64Type)
@@ -179,7 +179,7 @@ func TestProductResourcePopulateNils(t *testing.T) {
 	ddProduct := productDefectdojoResource{
 		Product: dd.Product{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddProduct)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddProduct)
 
 	// still all empty/null values after running populate
 	assert.Equal(t, productResource.Description.ValueString(), "")
@@ -205,7 +205,7 @@ func TestProductResourcePopulateNils(t *testing.T) {
 }
 
 func TestProductResource__defectdojoResource(t *testing.T) {
-	//expectedId := 99
+	expectedId := 99
 	expectedDescription := "A Description"
 	expectedName := "A Name"
 	expectedBusinessCriticality := "medium"
@@ -258,7 +258,7 @@ func TestProductResource__defectdojoResource(t *testing.T) {
 	)
 
 	productResource := productResourceData{
-		//Id:                  types.String{Value: fmt.Sprint(expectedId)},
+		Id:                  types.StringValue(fmt.Sprint(expectedId)),
 		Name:                types.StringValue(expectedName),
 		Description:         types.StringValue(expectedDescription),
 		BusinessCriticality: types.StringValue(expectedBusinessCriticality),
@@ -287,9 +287,9 @@ func TestProductResource__defectdojoResource(t *testing.T) {
 	ddResource := productResource.defectdojoResource()
 	ddProduct := ddResource.(*productDefectdojoResource)
 	var terraformResource terraformResourceData = &productResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
-	//assert.Equal(t, ddProduct.Id, expectedId)
+	assert.Equal(t, *ddProduct.Id, expectedId)
 	assert.Equal(t, ddProduct.Name, expectedName)
 	assert.Equal(t, ddProduct.Description, expectedDescription)
 
@@ -357,7 +357,7 @@ func TestProductResource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := productResource.defectdojoResource()
 	ddProduct := ddResource.(*productDefectdojoResource)
 	var terraformResource terraformResourceData = &productResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddProduct.Id, nilInt)
 	assert.Equal(t, ddProduct.Name, "")

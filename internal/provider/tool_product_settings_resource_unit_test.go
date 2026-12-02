@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -30,7 +29,7 @@ func TestToolProductSettingsResourcePopulate(t *testing.T) {
 	resourceData := toolProductSettingsResourceData{}
 	var trd terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &trd, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &trd, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), "5")
 	assert.Equal(t, resourceData.Name.ValueString(), expectedName)
@@ -50,7 +49,7 @@ func TestToolProductSettingsResourcePopulateDefectdojo(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddTool := ddRes.(*toolProductSettingsDefectdojoResource)
 	var trd terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, trd, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), trd, &ddRes)
 
 	assert.Equal(t, ddTool.Name, "My Tool Settings")
 	assert.Equal(t, ddTool.SettingUrl, "https://tool.example.com/settings")

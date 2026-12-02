@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"gotest.tools/v3/assert"
 )
@@ -71,7 +70,7 @@ func TestNotificationsResourcePopulate(t *testing.T) {
 	notificationsResource := notificationsResourceData{}
 	var terraformResource terraformResourceData = &notificationsResource
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddNotifications)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddNotifications)
 	assert.Equal(t, notificationsResource.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, notificationsResource.Product.ValueInt64(), (int64)(expectedProduct))
 	assert.Equal(t, notificationsResource.User.ValueInt64(), (int64)(expectedUser))
@@ -89,7 +88,7 @@ func TestNotificationsResourcePopulate(t *testing.T) {
 	ddNotifications = notificationsDefectdojoResource{
 		notificationsModel: notificationsModel{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddNotifications)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddNotifications)
 
 	nilStringSet := types.SetNull(types.StringType)
 
@@ -137,7 +136,7 @@ func TestNotificationsResourcePopulateNils(t *testing.T) {
 	ddNotifications := notificationsDefectdojoResource{
 		notificationsModel: notificationsModel{},
 	}
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &terraformResource, &ddNotifications)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &terraformResource, &ddNotifications)
 
 	nilStringSet := types.SetNull(types.StringType)
 
@@ -216,7 +215,7 @@ func TestNotificationsResource__defectdojoResource(t *testing.T) {
 	ddResource := notificationsResource.defectdojoResource()
 	ddNotifications := ddResource.(*notificationsDefectdojoResource)
 	var terraformResource terraformResourceData = &notificationsResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, *ddNotifications.Product, expectedProduct)
 	assert.Equal(t, *ddNotifications.User, expectedUser)
@@ -279,7 +278,7 @@ func TestNotificationsResource__defectdojoResource_Nulls(t *testing.T) {
 	ddResource := notificationsResource.defectdojoResource()
 	ddNotifications := ddResource.(*notificationsDefectdojoResource)
 	var terraformResource terraformResourceData = &notificationsResource
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, terraformResource, &ddResource)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), terraformResource, &ddResource)
 
 	assert.Equal(t, ddNotifications.Id, nilInt)
 	assert.Equal(t, ddNotifications.Product, nilInt)

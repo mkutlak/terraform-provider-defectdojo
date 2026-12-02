@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	"gotest.tools/v3/assert"
@@ -31,7 +30,7 @@ func TestEngagementPresetResourcePopulate(t *testing.T) {
 	resourceData := engagementPresetResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.ValueString(), fmt.Sprint(expectedId))
 	assert.Equal(t, resourceData.Title.ValueString(), expectedTitle)
@@ -51,7 +50,7 @@ func TestEngagementPresetResourcePopulateNils(t *testing.T) {
 	resourceData := engagementPresetResourceData{}
 	var tfResource terraformResourceData = &resourceData
 
-	populateResourceData(context.Background(), &diag.Diagnostics{}, &tfResource, &ddResource)
+	populateResourceData(context.Background(), failOnDiagErrors(t), &tfResource, &ddResource)
 
 	assert.Equal(t, resourceData.Id.IsNull(), true)
 	assert.Equal(t, resourceData.Title.IsNull(), true)
@@ -76,7 +75,7 @@ func TestEngagementPresetResource__defectdojoResource(t *testing.T) {
 	ddRes := resourceData.defectdojoResource()
 	ddPreset := ddRes.(*engagementPresetDefectdojoResource)
 	var tfResource terraformResourceData = &resourceData
-	populateDefectdojoResource(context.Background(), &diag.Diagnostics{}, tfResource, &ddRes)
+	populateDefectdojoResource(context.Background(), failOnDiagErrors(t), tfResource, &ddRes)
 
 	assert.Equal(t, *ddPreset.Title, expectedTitle)
 	assert.Equal(t, ddPreset.Product, expectedProduct)
