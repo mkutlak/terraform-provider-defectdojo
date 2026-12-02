@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"gotest.tools/assert"
+	"gotest.tools/v3/assert"
 )
 
 // TestNotificationsResourcePopulate exercises populateResourceData (DD ->

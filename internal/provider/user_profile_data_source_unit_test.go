@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	openapi_types "github.com/oapi-codegen/runtime/types"
-	"gotest.tools/assert"
+	"gotest.tools/v3/assert"
 )
 
 func TestUserProfileDataSourcePopulate(t *testing.T) {

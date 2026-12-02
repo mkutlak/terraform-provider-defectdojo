@@ -1,10 +1,10 @@
 package provider
 
 import (
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/id"
+	"github.com/hashicorp/terraform-plugin-testing/helper/acctest"
 )
 
 // uniqueId returns a unique identifier for use in acceptance tests.
 func uniqueId() string {
-	return id.UniqueId()
+	return acctest.RandString(16)
 }

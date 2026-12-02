@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
-	"gotest.tools/assert"
+	"gotest.tools/v3/assert"
 )
 
 // An SSO or proxy login page can answer the token request with 200 and an HTML body.

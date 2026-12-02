@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"gotest.tools/assert"
+	"gotest.tools/v3/assert"
 )
 
 func TestParseDateTime(t *testing.T) {
