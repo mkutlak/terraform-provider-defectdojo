@@ -6,8 +6,8 @@ Terraform provider for managing [DefectDojo](https://www.defectdojo.org/) resour
 
 ## Requirements
 
-- [Terraform](https://www.terraform.io/downloads.html) >= 1.8
-- [Go](https://golang.org/doc/install) >= 1.25 (for building from source)
+- [Terraform](https://www.terraform.io/downloads.html) >= 1.10
+- [Go](https://golang.org/doc/install) >= 1.26.4 (for building from source)
 
 ### DefectDojo 2.x users
 
@@ -20,14 +20,14 @@ members/groups/global roles, credentials, the endpoint resource), pin the provid
 Configure the provider via environment variables:
 
 ```shell
-export DEFECTDOJO_BASEURL="https://defectdojo.my-company.com/api/v2"
+export DEFECTDOJO_BASEURL="https://defectdojo.my-company.com"
 export DEFECTDOJO_APIKEY="my-api-key"
 ```
 
 Or with username/password:
 
 ```shell
-export DEFECTDOJO_BASEURL="https://defectdojo.my-company.com/api/v2"
+export DEFECTDOJO_BASEURL="https://defectdojo.my-company.com"
 export DEFECTDOJO_USERNAME="admin"
 export DEFECTDOJO_PASSWORD="my-password"
 ```
@@ -36,7 +36,7 @@ Or in the Terraform configuration:
 
 ```hcl
 provider "defectdojo" {
-  base_url = "https://defectdojo.my-company.com/api/v2"
+  base_url = "https://defectdojo.my-company.com"
   api_key  = var.dd_api_key
 }
 ```
@@ -86,6 +86,8 @@ resource "defectdojo_engagement" "security_assessment" {
 | `defectdojo_network_location`        | `defectdojo_network_location`        |
 | `defectdojo_language_type`           | `defectdojo_language_type`           |
 
+DefectDojo deprecated the Tool Type and Tool Configuration APIs in version 3.2.0. DefectDojo removes them in version 3.6.0.
+
 ### Security & Access Control
 
 | Resource                       | Data Source                    |
@@ -132,6 +134,8 @@ resource "defectdojo_engagement" "security_assessment" {
 | `defectdojo_product_api_scan_configuration` | `defectdojo_product_api_scan_configuration` |
 | `defectdojo_risk_acceptance`                | `defectdojo_risk_acceptance`                |
 | `defectdojo_notification_webhook`           | `defectdojo_notification_webhook`           |
+
+DefectDojo deprecated the Product API Scan Configuration API in version 3.2.0. DefectDojo removes it in version 3.6.0. `defectdojo_tool_product_settings` needs a Tool Configuration.
 
 ## Developing the Provider
 
@@ -185,11 +189,12 @@ go generate ./...
 
 ## Releasing
 
-1. Update `CHANGELOG.md` in a PR
-2. Tag with `vX.Y.Z` and push tags
-3. GoReleaser (via GitHub Actions) builds and publishes to Terraform Registry
+Releases use [release-please](https://github.com/googleapis/release-please) and [Conventional Commits](https://www.conventionalcommits.org/).
 
-Pre-release versions can be tagged from any commit with a suffix (e.g., `v0.1.0-rc1`).
+1. Merge PRs to `master` with rebase-merge. Each commit message must be a conventional commit.
+2. release-please opens a Release PR with the changelog and the version bump. Do not edit `CHANGELOG.md` by hand.
+3. Merge the Release PR. release-please creates the `vX.Y.Z` tag.
+4. GoReleaser (via GitHub Actions) builds, signs, and publishes to the Terraform Registry.
 
 ## Acknowledgments
 
