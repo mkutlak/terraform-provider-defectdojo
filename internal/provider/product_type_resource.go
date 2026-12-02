@@ -2,6 +2,7 @@ package provider
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -160,6 +161,37 @@ func (d *productTypeResourceData) id() types.String {
 }
 
 func (d *productTypeResourceData) setId(v types.String) { d.Id = v }
+
+func (r productTypeDataProvider) nameFromData(data terraformResourceData) (string, bool) {
+	d := data.(*productTypeResourceData)
+	if !d.Name.IsNull() && !d.Name.IsUnknown() {
+		return d.Name.ValueString(), true
+	}
+	return "", false
+}
+
+func (r productTypeDataProvider) listByName(ctx context.Context, client *dd.ClientWithResponses, name string, data terraformResourceData) error {
+	apiResp, err := client.ProductTypesListWithResponse(ctx, &dd.ProductTypesListParams{
+		Name: &name,
+	})
+	if err != nil {
+		return fmt.Errorf("error listing product types: %w", err)
+	}
+	if apiResp.StatusCode() != 200 || apiResp.JSON200 == nil {
+		return fmt.Errorf("unexpected API response: status %d, body: %s", apiResp.StatusCode(), string(apiResp.Body))
+	}
+	if apiResp.JSON200.Count == 0 {
+		return fmt.Errorf("no product type found with name %q", name)
+	}
+	if apiResp.JSON200.Count > 1 {
+		return fmt.Errorf("%d product types matched name %q, expected exactly 1", apiResp.JSON200.Count, name)
+	}
+	result := apiResp.JSON200.Results[0]
+	if result.Id != nil {
+		data.setId(types.StringValue(fmt.Sprintf("%d", *result.Id)))
+	}
+	return nil
+}
 
 func (d *productTypeResourceData) defectdojoResource() defectdojoResource {
 	return &productTypeDefectdojoResource{

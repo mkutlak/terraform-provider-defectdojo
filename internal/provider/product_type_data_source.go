@@ -2,14 +2,10 @@ package provider
 
 import (
 	"context"
-	"fmt"
-	"strconv"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 )
 
 func (t productTypeDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
@@ -46,17 +42,8 @@ func (t productTypeDataSource) Schema(ctx context.Context, req datasource.Schema
 	}
 }
 
-type productTypeDataSourceData struct {
-	Name            types.String `tfsdk:"name"`
-	Description     types.String `tfsdk:"description"`
-	CriticalProduct types.Bool   `tfsdk:"critical_product"`
-	KeyProduct      types.Bool   `tfsdk:"key_product"`
-	AuthorizedUsers types.Set    `tfsdk:"authorized_users"`
-	Id              types.String `tfsdk:"id"`
-}
-
 type productTypeDataSource struct {
-	client *dd.ClientWithResponses
+	terraformDatasource
 }
 
 func (d productTypeDataSource) Metadata(ctx context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
@@ -64,114 +51,7 @@ func (d productTypeDataSource) Metadata(ctx context.Context, req datasource.Meta
 }
 
 func NewProductTypeDataSource() datasource.DataSource {
-	return &productTypeDataSource{}
-}
-
-func (r *productTypeDataSource) Configure(ctx context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	// Prevent panic if the provider has not been configured.
-	if req.ProviderData == nil {
-		return
+	return &productTypeDataSource{
+		terraformDatasource: terraformDatasource{dataProvider: productTypeDataProvider{}},
 	}
-
-	client, ok := req.ProviderData.(*dd.ClientWithResponses)
-
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected dd.ClientWithResponses, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = client
-}
-
-func (d productTypeDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	var data productTypeDataSourceData
-
-	diags := req.Config.Get(ctx, &data)
-	resp.Diagnostics.Append(diags...)
-
-	if resp.Diagnostics.HasError() {
-		return
-	}
-	var (
-		params dd.ProductTypesListParams
-	)
-	if !data.Id.IsNull() {
-		idNumber, err := strconv.Atoi(data.Id.ValueString())
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Could not Retrieve Resource",
-				"The id field could not be parsed into an integer")
-			return
-		} else {
-			params.Id = &idNumber
-		}
-	}
-
-	if !data.Name.IsNull() {
-		params.Name = new(data.Name.ValueString())
-	}
-
-	apiResp, err := d.client.ProductTypesListWithResponse(ctx, &params)
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Error Retrieving Resource",
-			err.Error())
-		return
-	}
-
-	if apiResp.StatusCode() == 200 {
-		var pt dd.ProductType
-		if apiResp.JSON200.Count == 0 {
-			resp.Diagnostics.AddError(
-				"Could not Retrieve Data Resource",
-				"No Product Types matched the given parameters.")
-			return
-		} else if apiResp.JSON200.Count > 1 {
-			resp.Diagnostics.AddError(
-				"Could not Retrieve Data Resource",
-				fmt.Sprintf("%d Product Types matched the given parameters.\n\nResponse:\n\n%s", apiResp.JSON200.Count, apiResp.Body))
-			return
-		} else {
-			pt = apiResp.JSON200.Results[0]
-
-			if pt.Id != nil {
-				data.Id = types.StringValue(fmt.Sprintf("%d", *pt.Id))
-			}
-			data.Name = types.StringValue(pt.Name)
-			if pt.Description != nil {
-				data.Description = types.StringValue(*pt.Description)
-			}
-			if pt.CriticalProduct != nil {
-				data.CriticalProduct = types.BoolValue(*pt.CriticalProduct)
-			}
-			if pt.KeyProduct != nil {
-				data.KeyProduct = types.BoolValue(*pt.KeyProduct)
-			}
-			if pt.AuthorizedUsers != nil && len(*pt.AuthorizedUsers) > 0 {
-				elems := make([]attr.Value, 0, len(*pt.AuthorizedUsers))
-				for _, userId := range *pt.AuthorizedUsers {
-					elems = append(elems, types.Int64Value(int64(userId)))
-				}
-				authorizedUsers, dgs := types.SetValue(types.Int64Type, elems)
-				resp.Diagnostics.Append(dgs...)
-				data.AuthorizedUsers = authorizedUsers
-			} else {
-				data.AuthorizedUsers = types.SetNull(types.Int64Type)
-			}
-		}
-	} else {
-		resp.Diagnostics.AddError(
-			"API Error Retrieving Data Source",
-			fmt.Sprintf("Unexpected response code from API: %d", apiResp.StatusCode())+
-				fmt.Sprintf("\n\nbody:\n\n%+v", string(apiResp.Body)),
-		)
-		return
-	}
-
-	diags = resp.State.Set(ctx, &data)
-	resp.Diagnostics.Append(diags...)
 }
