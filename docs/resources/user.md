@@ -35,7 +35,7 @@ resource "defectdojo_user" "example" {
 - `is_staff` (Boolean) Django staff flag
 - `is_superuser` (Boolean) Whether this user has all permissions without explicitly assigning them
 - `last_name` (String) The last name of the User
-- `password` (String, Sensitive) The password for the User
+- `password` (String, Sensitive) The password for the User. DefectDojo sets the password only at create. A changed password replaces the user. The replacement deletes the user and creates a new one with a new id. The API token of the old user stops working. The provider does not send a password that you add to an existing user.
 
 ### Read-Only
 
