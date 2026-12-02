@@ -63,6 +63,9 @@ func newClient(ctx context.Context, url string, token string, user string, pass 
 		}
 
 		if tokenResponse.StatusCode() == 200 {
+			if tokenResponse.JSON200 == nil {
+				return nil, fmt.Errorf("error retrieving the api token via the API, the response has content type %q, not JSON", tokenResponse.HTTPResponse.Header.Get("Content-Type"))
+			}
 			if tokenResponse.JSON200.Token != nil {
 				token = *tokenResponse.JSON200.Token
 			}
