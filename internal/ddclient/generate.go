@@ -24,12 +24,12 @@ package ddclient
 //     go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@<pinned> \
 //     -generate types,client,skip-fmt -package ddclient -o client.gen.go defect_dojo.json
 //     The raw output does not compile until step 4 removes the constants
-//     of time types. (For the same reason the yaml config in this directory
-//     cannot generate as-is.)
+//     of time types.
 //  4. Remove the "Defines values for X" const blocks and Valid() methods for
 //     enum types aliased to time.Time or openapi_types.Date - Go cannot have
 //     constants of those types.
-//  5. Run: goimports -w client.gen.go
+//  5. Run goimports -w client.gen.go, with the golang.org/x/tools version from go.mod.
+//  6. Write the DefectDojo version and the spec checksum to the SPEC file.
 //
 // All steps are idempotent; see the regen-client target in
 // GNUmakefile for the exact python/awk implementation.
