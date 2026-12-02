@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
-	"gotest.tools/assert"
+	"gotest.tools/v3/assert"
 )
 
 func TestProductTypeResourcePopulate(t *testing.T) {
