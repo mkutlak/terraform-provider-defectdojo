@@ -3,12 +3,12 @@
 page_title: "defectdojo_tool_product_settings Data Source - terraform-provider-defectdojo"
 subcategory: ""
 description: |-
-  Data source for DefectDojo Tool Product Settings
+  Data source for DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.
 ---
 
 # defectdojo_tool_product_settings (Data Source)
 
-Data source for DefectDojo Tool Product Settings
+Data source for DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.
 
 ## Example Usage
 

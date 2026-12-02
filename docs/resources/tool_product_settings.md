@@ -3,12 +3,12 @@
 page_title: "defectdojo_tool_product_settings Resource - terraform-provider-defectdojo"
 subcategory: ""
 description: |-
-  DefectDojo Tool Product Settings
+  DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.
 ---
 
 # defectdojo_tool_product_settings (Resource)
 
-DefectDojo Tool Product Settings
+DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.
 
 ## Example Usage
 
