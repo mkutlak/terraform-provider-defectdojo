@@ -3,6 +3,10 @@ default: testacc
 DD_VERSION ?= 3.4.304
 export DD_VERSION
 
+# Host port of the local DefectDojo instance.
+DD_PORT ?= 8080
+export DD_PORT
+
 # Run acceptance tests
 .PHONY: testacc
 testacc:
@@ -53,8 +57,8 @@ dd-up:
 dd-wait:
 	@echo "Waiting for DefectDojo API to be ready..."
 	@for i in $$(seq 1 60); do \
-		if curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/v2/ 2>/dev/null | grep -qE "200|401|403"; then \
-			echo "DefectDojo is ready at http://localhost:8080"; \
+		if curl -s -o /dev/null -w "%{http_code}" http://localhost:$(DD_PORT)/api/v2/ 2>/dev/null | grep -qE "200|401|403"; then \
+			echo "DefectDojo is ready at http://localhost:$(DD_PORT)"; \
 			echo "Username: admin / Password: testpassword"; \
 			exit 0; \
 		fi; \
@@ -74,7 +78,7 @@ dd-logs:
 # Run acceptance tests against local Docker instance
 .PHONY: testacc-local
 testacc-local:
-	DEFECTDOJO_BASEURL=http://localhost:8080 \
+	DEFECTDOJO_BASEURL=http://localhost:$(DD_PORT) \
 	DEFECTDOJO_USERNAME=admin \
 	DEFECTDOJO_PASSWORD=testpassword \
 	TF_ACC=1 go test ./internal/provider/ -v $(TESTARGS) -timeout 120m -parallel=4
@@ -84,11 +88,11 @@ testacc-local:
 dd-spec:
 	@echo "Fetching OpenAPI spec from DefectDojo $(DD_VERSION)..."
 	@mkdir -p openapi-specs/$(DD_VERSION)
-	@TOKEN=$$(curl -sf -X POST http://localhost:8080/api/v2/api-token-auth/ \
+	@TOKEN=$$(curl -sf -X POST http://localhost:$(DD_PORT)/api/v2/api-token-auth/ \
 		-H 'Content-Type: application/json' \
 		-d '{"username":"admin","password":"testpassword"}' | \
 		python3 -c "import sys,json; print(json.load(sys.stdin)['token'])") && \
-	curl -sf http://localhost:8080/api/v2/oa3/schema/?format=json \
+	curl -sf http://localhost:$(DD_PORT)/api/v2/oa3/schema/?format=json \
 		-H "Authorization: Token $$TOKEN" \
 		-o openapi-specs/$(DD_VERSION)/defect_dojo.json && \
 	echo "Saved to openapi-specs/$(DD_VERSION)/defect_dojo.json"
