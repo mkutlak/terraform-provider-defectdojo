@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -55,7 +56,7 @@ func newClient(ctx context.Context, url string, token string, user string, pass 
 	if token == "" && user != "" && pass != "" {
 		tokenclient, err := dd.NewClientWithResponses(url, httpClient)
 		if err != nil {
-			return nil, fmt.Errorf("error instantiating the client")
+			return nil, fmt.Errorf("error instantiating the client: %w", err)
 		}
 
 		tokenResponse, err := tokenclient.ApiTokenAuthCreateWithResponse(ctx, dd.ApiTokenAuthCreateJSONRequestBody{
@@ -85,12 +86,12 @@ func newClient(ctx context.Context, url string, token string, user string, pass 
 
 	tokenProvider, err := securityprovider.NewSecurityProviderApiKey("header", "Authorization", fmt.Sprintf("Token %s", token))
 	if err != nil {
-		return nil, fmt.Errorf("error instantiating the security provider")
+		return nil, fmt.Errorf("error instantiating the security provider: %w", err)
 	}
 
 	client, err := dd.NewClientWithResponses(url, httpClient, dd.WithRequestEditorFn(tokenProvider.Intercept))
 	if err != nil {
-		return nil, fmt.Errorf("error instantiating the client")
+		return nil, fmt.Errorf("error instantiating the client: %w", err)
 	}
 
 	return client, nil
@@ -108,6 +109,27 @@ func (p *DefectDojoProvider) Configure(ctx context.Context, req provider.Configu
 	if p.configured {
 		resp.DataSourceData = p.client
 		resp.ResourceData = p.client
+		return
+	}
+
+	for _, a := range []struct {
+		name, env string
+		value     types.String
+	}{
+		{"base_url", "DEFECTDOJO_BASEURL", data.BaseUrl},
+		{"api_key", "DEFECTDOJO_APIKEY", data.ApiKey},
+		{"username", "DEFECTDOJO_USERNAME", data.Username},
+		{"password", "DEFECTDOJO_PASSWORD", data.Password},
+	} {
+		if a.value.IsUnknown() {
+			resp.Diagnostics.AddAttributeError(
+				path.Root(a.name),
+				"Unknown Provider Configuration Value",
+				fmt.Sprintf("The provider cannot use an unknown value for %s. Set a known value, or remove %s and set the %s environment variable.", a.name, a.name, a.env),
+			)
+		}
+	}
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
