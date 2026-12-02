@@ -19,6 +19,15 @@ func TestAccProductDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
+			{
+				Config: `
+provider "defectdojo" {}
+data "defectdojo_product" "test" {
+  id = "2147483000"
+}
+`,
+				ExpectError: regexp.MustCompile("Resource Not Found"),
+			},
 			// Read testing
 			{
 				Config: testAccProductDataSourceConfig(name),
