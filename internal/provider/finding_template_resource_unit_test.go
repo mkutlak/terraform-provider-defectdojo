@@ -58,6 +58,8 @@ func TestFindingTemplateResourcePopulate(t *testing.T) {
 	assert.Equal(t, resourceData.References.ValueString(), expectedReferences)
 	assert.Equal(t, resourceData.Cwe.ValueInt64(), int64(expectedCwe))
 	assert.Equal(t, resourceData.Cvssv3.ValueString(), expectedCvssv3)
+	assert.Equal(t, resourceData.Cvssv3Score.ValueFloat64(), expectedCvssv3Score)
+	assert.Equal(t, resourceData.Cvssv4Score.IsNull(), true)
 	assert.Equal(t, resourceData.ComponentName.ValueString(), expectedComponentName)
 	assert.Equal(t, resourceData.ComponentVersion.ValueString(), expectedComponentVersion)
 	assert.Equal(t, resourceData.FixAvailable.ValueBool(), expectedFixAvailable)
@@ -68,11 +70,15 @@ func TestFindingTemplateResource_defectdojoResource(t *testing.T) {
 	expectedTitle := "Test Finding Template"
 	expectedSeverity := "Medium"
 	expectedDescription := "A test description"
+	expectedCvssv3Score := 7.5
+	expectedCvssv4Score := 8.7
 
 	resourceData := findingTemplateResourceData{
 		Title:       types.StringValue(expectedTitle),
 		Severity:    types.StringValue(expectedSeverity),
 		Description: types.StringValue(expectedDescription),
+		Cvssv3Score: types.Float64Value(expectedCvssv3Score),
+		Cvssv4Score: types.Float64Value(expectedCvssv4Score),
 	}
 
 	ddResource := resourceData.defectdojoResource()
@@ -83,4 +89,6 @@ func TestFindingTemplateResource_defectdojoResource(t *testing.T) {
 	assert.Equal(t, ddObj.Title, expectedTitle)
 	assert.Equal(t, *ddObj.Severity, expectedSeverity)
 	assert.Equal(t, *ddObj.Description, expectedDescription)
+	assert.Equal(t, *ddObj.Cvssv3Score, expectedCvssv3Score)
+	assert.Equal(t, *ddObj.Cvssv4Score, expectedCvssv4Score)
 }
