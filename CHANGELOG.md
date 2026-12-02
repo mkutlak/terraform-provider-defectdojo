@@ -1,5 +1,61 @@
 # Changelog
 
+## [1.4.0](https://github.com/mkutlak/terraform-provider-defectdojo/compare/v1.3.0...v1.4.0) (2026-12-02)
+
+
+### Features
+
+* support DefectDojo 3.5.400 ([463f668](https://github.com/mkutlak/terraform-provider-defectdojo/commit/463f66848a99423492e2f7315c843e3af016fb75))
+
+
+### Bug Fixes
+
+* accept a missing object on delete ([3de1eb1](https://github.com/mkutlak/terraform-provider-defectdojo/commit/3de1eb1b6ae88a1cb9ca3c827c4624c4f939d309))
+* correct the removal version of the deprecated tool APIs ([3033f6a](https://github.com/mkutlak/terraform-provider-defectdojo/commit/3033f6a2ae6cfc23c7a54be92c4299b5b2851cf0))
+* **product_type:** use the shared data source engine ([4261b9f](https://github.com/mkutlak/terraform-provider-defectdojo/commit/4261b9fd781e8ac616e050f542418d1500ee3935))
+* read every page in the lookups by name ([4c961e2](https://github.com/mkutlak/terraform-provider-defectdojo/commit/4c961e241e6f04a4fad46a42851902fedc17bd2d))
+* repair provider error messages ([7e77ae4](https://github.com/mkutlak/terraform-provider-defectdojo/commit/7e77ae4aa5292d7f77c802f70b3a8aeb435d2d32))
+* report a clear error when a data source object does not exist ([a1b720b](https://github.com/mkutlak/terraform-provider-defectdojo/commit/a1b720b6ede44eef4d044627c7b9ddd95a14960d))
+* report an error when the token response has no JSON body ([8e0ff71](https://github.com/mkutlak/terraform-provider-defectdojo/commit/8e0ff718de63ba578147ed7784331bbfc41d0316))
+* set a timeout on the HTTP client ([2b85960](https://github.com/mkutlak/terraform-provider-defectdojo/commit/2b859607d1f3022084111f9ab1568fc32f58fec5))
+* stop logging API response bodies ([4e41aa6](https://github.com/mkutlak/terraform-provider-defectdojo/commit/4e41aa6e89f18b7f0082742d5361e2ecd57e4d0f))
+* **test:** replace the test when the engagement changes ([8cd775a](https://github.com/mkutlak/terraform-provider-defectdojo/commit/8cd775ab32f334229a4f353cb30ba6ba6bcf04f2))
+* **user:** replace the user when the password changes ([b6508ee](https://github.com/mkutlak/terraform-provider-defectdojo/commit/b6508ee4e43cb428828f42ccf56c6fbf68545b10))
+
+
+### Miscellaneous
+
+* **deps:** bump setup-go to v7.1.0 and action-semantic-pull-request to v6.1.4 ([9a48860](https://github.com/mkutlak/terraform-provider-defectdojo/commit/9a488603526af4cee969d88288f83a9a8ce650fd))
+* **deps:** regenerate ddclient with oapi-codegen v2.9.0 ([eac1a75](https://github.com/mkutlak/terraform-provider-defectdojo/commit/eac1a755b20225f6f4b3c250f77e96b4886e83e9))
+* **deps:** update all Go modules to their latest versions ([9a22032](https://github.com/mkutlak/terraform-provider-defectdojo/commit/9a22032fa2e1c44b8faddf88b8063a091621d7e7))
+* **deps:** use gotest.tools v3 and drop the direct SDKv2 requirement ([8c4f4a7](https://github.com/mkutlak/terraform-provider-defectdojo/commit/8c4f4a767bbdd009e1a7040e45abea28994eaed7))
+* publish the local DefectDojo port on localhost only ([3a5eaae](https://github.com/mkutlak/terraform-provider-defectdojo/commit/3a5eaae1d69e1e278e6211bce6fceecf197b0e80))
+* record the spec behind the generated client ([2c22747](https://github.com/mkutlak/terraform-provider-defectdojo/commit/2c227472533005d2eb3d9d90dcb71bbcd961f906))
+
+
+### Documentation
+
+* correct the README base URL, requirements and release steps ([e0785c4](https://github.com/mkutlak/terraform-provider-defectdojo/commit/e0785c4cedde8e4b80338238ed4ddcf1a85c5516))
+* correct the tool API removal date in CLAUDE.md ([fc1696b](https://github.com/mkutlak/terraform-provider-defectdojo/commit/fc1696b6040bb29d1bc442819e6374716b3821f0))
+* move the 0.1.0-rc1 changelog entry into date order ([f45ef2d](https://github.com/mkutlak/terraform-provider-defectdojo/commit/f45ef2dbdce9ae3a3efaa1591fdfcd548a481921))
+
+
+### CI/CD
+
+* check the subject of every commit in a pull request ([c3ff694](https://github.com/mkutlak/terraform-provider-defectdojo/commit/c3ff69427c3043c102e1f66a03a4d543eb471241))
+* pass the DefectDojo version to the compatibility test step ([1cccf6b](https://github.com/mkutlak/terraform-provider-defectdojo/commit/1cccf6bdac8147ff3ad0ab9ed91175bcf6107e1c))
+* run the tests on master and every week ([47360e9](https://github.com/mkutlak/terraform-provider-defectdojo/commit/47360e92f85f9ce737d9cf46eaa3400c0ef6dc36))
+
+
+### Tests
+
+* clear an optional attribute in each resource that supports it ([59cf4bd](https://github.com/mkutlak/terraform-provider-defectdojo/commit/59cf4bdc164d24ce1399d4abd058bb5c5dea44ef))
+* cover the engine update, delete and import paths ([ab45ca1](https://github.com/mkutlak/terraform-provider-defectdojo/commit/ab45ca165b62ae4bc6795af4ce85dfff0c11d02d))
+* fail the fixture cleanup on an HTTP error ([789e2fb](https://github.com/mkutlak/terraform-provider-defectdojo/commit/789e2fb8347c26de5fd0a913cc7827187f3df13e))
+* fail unit tests on unexpected engine diagnostics ([57d587a](https://github.com/mkutlak/terraform-provider-defectdojo/commit/57d587ad20e48cd0348ee621c21a4e29acbcb711))
+* **risk_acceptance:** run the acceptance tests against seeded findings ([4218caf](https://github.com/mkutlak/terraform-provider-defectdojo/commit/4218caf5f2341cfbfd699605f24d9d47b8c44ebd))
+* use a different email for each test user ([7093a61](https://github.com/mkutlak/terraform-provider-defectdojo/commit/7093a61a11f03b5832660761c879ed2fa5fd4edd))
+
 ## [1.3.0](https://github.com/mkutlak/terraform-provider-defectdojo/compare/v1.2.0...v1.3.0) (2026-11-02)
 
 
