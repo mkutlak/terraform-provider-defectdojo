@@ -234,3 +234,29 @@ func TestDDTestResourceReadPreservesDateOnlyLiteral(t *testing.T) {
 	assert.Equal(t, out.TargetStart.ValueString(), "2026-07-28")
 	assert.Equal(t, out.TargetEnd.ValueString(), "2031-07-28")
 }
+
+// DefectDojo answers 404 for an object that was deleted outside Terraform.
+func TestDDTestResourceDeleteAcceptsMissingObject(t *testing.T) {
+	ctx := context.Background()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		assert.Equal(t, req.Method, http.MethodDelete)
+		assert.Equal(t, req.URL.Path, "/api/v2/tests/25/")
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+
+	client, err := dd.NewClientWithResponses(srv.URL)
+	assert.NilError(t, err)
+
+	r, _, state := newDDTestResourceForTest(t, ctx, client)
+	assert.Equal(t, state.Set(ctx, ddTestPlanData(types.StringValue("25"), "2026-07-28", "2031-07-28")).HasError(), false)
+
+	resp := &resource.DeleteResponse{State: state}
+	r.Delete(ctx, resource.DeleteRequest{State: state}, resp)
+
+	if resp.Diagnostics.HasError() {
+		t.Fatalf("unexpected diagnostics from Delete: %v", resp.Diagnostics.Errors())
+	}
+	assert.Equal(t, resp.State.Raw.IsNull(), true)
+}

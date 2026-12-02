@@ -536,7 +536,8 @@ func (r terraformResource) Delete(ctx context.Context, req resource.DeleteReques
 		return
 	}
 
-	if statusCode != 204 {
+	// DefectDojo answers 404 when the object was deleted outside Terraform.
+	if statusCode != 204 && statusCode != 404 {
 		resp.Diagnostics.AddError(
 			"API Error Deleting "+r.typeName,
 			fmt.Sprintf("Unexpected response code from API: %d", statusCode)+
