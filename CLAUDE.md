@@ -61,11 +61,11 @@ Each resource follows this pattern (see `product_resource.go` as the most comple
 Name types.String `tfsdk:"name" ddField:"Name"`
 ```
 
-The `ddField` tag value must match the exact Go field name in the corresponding `ddclient` struct (e.g., `ddclient.Product`). The reflection engine handles type conversions between Terraform types (`types.String`, `types.Bool`, `types.Int64`, `types.Set`) and Go types (string, *string, bool, *bool, int, _int, _[]int, \*[]string).
+The `ddField` tag value must match the exact Go field name in the corresponding `ddclient` struct (e.g., `ddclient.Product`). The reflection engine handles type conversions between Terraform types (`types.String`, `types.Bool`, `types.Int64`, `types.Set`) and Go types (`string`, `*string`, `bool`, `*bool`, `int`, `*int`, `*[]int`, `*[]string`).
 
 ### Resources & Data Sources
 
-The provider implements 29 resources and 33 data sources. See `provider.go` `Resources()` and `DataSources()` for the full list. Notable special cases: `endpoint` is data-source-only and deprecated (use `url`/`location`); `location`, `user_profile`, `test_type`, and `configuration_permission` are data-source-only; `system_settings` is a singleton resource (adopt-on-create via the engine's `singletonAdopter` interface, destroy = state-remove-only); `announcement` is limited to one instance server-side. DefectDojo 3.2.0 deprecated the Tool Type, Tool Configuration, and Product API Scan Configuration APIs (upstream PR #15353). DefectDojo removes them in version 3.5.0, on 2026-11-02.
+The provider implements 29 resources and 33 data sources. See `provider.go` `Resources()` and `DataSources()` for the full list. Notable special cases: `endpoint` is data-source-only and deprecated (use `url`/`location`); `location`, `user_profile`, `test_type`, and `configuration_permission` are data-source-only; `system_settings` is a singleton resource (adopt-on-create via the engine's `singletonAdopter` interface, destroy = state-remove-only); `announcement` is limited to one instance server-side. DefectDojo 3.2.0 deprecated the Tool Type, Tool Configuration, and Product API Scan Configuration APIs (upstream PR #15353). DefectDojo removes them in version 3.6.0, on 2026-12-07.
 
 ### Notable Files
 
@@ -150,8 +150,9 @@ correctly typed, the highest bump in the branch wins, a single `!` or `BREAKING 
 footer anywhere cuts a major, and a commit that a later one in the same branch corrects
 still reaches the changelog and `git bisect` — squash such pairs before opening the PR.
 
-Commits are GPG-signed and carry `Signed-off-by`, so a rewrite must preserve both and
-needs `git push --force-with-lease`. Audit the whole branch, not just the title:
+Branch commits are GPG-signed and carry `Signed-off-by`, so a rewrite must preserve both and
+needs `git push --force-with-lease`. GitHub rebase-merge writes new commits, so the commits
+on `master` have no signature. Audit the whole branch, not just the title:
 
 ```shell
 git log --format="%h %G? %s" master..HEAD      # every subject, and signing after a rewrite
