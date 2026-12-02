@@ -10,10 +10,10 @@ set -euo pipefail
 # Examples:
 #   ./scripts/dd-version-compat.sh                    # Check default versions, spec only
 #   ./scripts/dd-version-compat.sh --test              # Check + run acceptance tests
-#   ./scripts/dd-version-compat.sh 3.4.304 3.2.0      # Check specific versions
-#   ./scripts/dd-version-compat.sh --test 3.4.304      # Test a specific version
+#   ./scripts/dd-version-compat.sh 3.5.400 3.2.0      # Check specific versions
+#   ./scripts/dd-version-compat.sh --test 3.5.400      # Test a specific version
 
-DEFAULT_VERSIONS=("3.4.304")
+DEFAULT_VERSIONS=("3.5.400")
 RUN_TESTS=false
 VERSIONS=()
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

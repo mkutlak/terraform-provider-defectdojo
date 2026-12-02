@@ -170,8 +170,8 @@ TESTARGS="-run TestFunctionName" make testacc
 A Docker Compose setup is included for running a local DefectDojo instance:
 
 ```shell
-make dd-up                  # Start DefectDojo (default v3.4.304)
-DD_VERSION=3.4.304 make dd-up  # Start a specific version (3.x only; 2.x is unsupported)
+make dd-up                  # Start DefectDojo (default v3.5.400)
+DD_VERSION=3.5.400 make dd-up  # Start a specific version (3.x only; 2.x is unsupported)
 DD_PORT=8081 make dd-up     # Use another host port (default 8080)
 make dd-spec                # Fetch OpenAPI spec from running instance
 make testacc-local          # Run acceptance tests against local instance
