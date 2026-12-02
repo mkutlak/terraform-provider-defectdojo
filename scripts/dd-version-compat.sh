@@ -63,7 +63,7 @@ for version in "${VERSIONS[@]}"; do
     echo "Waiting for DefectDojo API to be ready..."
     ready=false
     for i in $(seq 1 60); do
-        if curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/v2/ 2>/dev/null | grep -qE "200|401|403"; then
+        if curl -s -o /dev/null -w "%{http_code}" http://localhost:${DD_PORT:-8080}/api/v2/ 2>/dev/null | grep -qE "200|401|403"; then
             echo "DefectDojo $version is ready."
             ready=true
             break

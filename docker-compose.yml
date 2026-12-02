@@ -2,7 +2,8 @@ services:
   nginx:
     image: defectdojo/defectdojo-nginx:${DD_VERSION:-3.4.304}
     ports:
-      - "8080:8080"
+      # The admin password is public, so the port is open to this host only.
+      - "127.0.0.1:${DD_PORT:-8080}:8080"
     environment:
       NGINX_METRICS_ENABLED: "false"
     volumes:
