@@ -13,7 +13,7 @@ type toolProductSettingsDataSource struct {
 
 func (t toolProductSettingsDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Data source for DefectDojo Tool Product Settings",
+		MarkdownDescription: "Data source for DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				MarkdownDescription: "Identifier",

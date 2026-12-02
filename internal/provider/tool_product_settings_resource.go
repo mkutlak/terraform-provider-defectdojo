@@ -15,7 +15,7 @@ import (
 
 func (t toolProductSettingsResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "DefectDojo Tool Product Settings",
+		MarkdownDescription: "DefectDojo Tool Product Settings. This object needs a Tool Configuration, and DefectDojo removes the Tool Configuration API in version 3.6.0.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:            true,
