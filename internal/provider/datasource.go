@@ -116,7 +116,9 @@ func (r terraformDatasource) Read(ctx context.Context, req datasource.ReadReques
 	case 200:
 		populateResourceData(ctx, &resp.Diagnostics, &data, ddResource)
 	case 404:
-		resp.State.RemoveResource(ctx)
+		resp.Diagnostics.AddError(
+			"Resource Not Found",
+			fmt.Sprintf("DefectDojo has no object with the id %d.", idNumber))
 		return
 	default:
 		resp.Diagnostics.AddError(
