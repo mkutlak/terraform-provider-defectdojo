@@ -59,9 +59,23 @@ func (t userResource) Schema(ctx context.Context, req resource.SchemaRequest, re
 				Default:             booldefault.StaticBool(false),
 			},
 			"password": schema.StringAttribute{
-				MarkdownDescription: "The password for the User",
+				MarkdownDescription: "The password for the User. DefectDojo sets the password only at create. A changed password replaces the user. The replacement deletes the user and creates a new one with a new id. The API token of the old user stops working. The provider does not send a password that you add to an existing user.",
 				Optional:            true,
 				Sensitive:           true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIf(
+						func(ctx context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
+							// The API never returns the password, so an imported user has none in state.
+							resp.RequiresReplace = !req.StateValue.IsNull() && !req.PlanValue.IsNull()
+							if req.StateValue.IsNull() && !req.PlanValue.IsNull() {
+								resp.Diagnostics.AddAttributeWarning(req.Path, "Password Not Applied",
+									"DefectDojo sets the password only at create. This user exists already, so the provider does not send the new password. To set the password, replace the user.")
+							}
+						},
+						"DefectDojo sets the password only at create. A changed password replaces the user.",
+						"DefectDojo sets the password only at create. A changed password replaces the user.",
+					),
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:            true,

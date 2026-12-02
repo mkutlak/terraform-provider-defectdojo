@@ -6,7 +6,12 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	dd "github.com/mkutlak/terraform-provider-defectdojo/internal/ddclient"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 	"gotest.tools/assert"
@@ -98,4 +103,37 @@ func TestUserResource__defectdojoResource(t *testing.T) {
 	assert.Equal(t, *ddUser.IsActive, expectedIsActive)
 	assert.Equal(t, *ddUser.IsSuperuser, expectedIsSuperuser)
 	assert.Equal(t, *ddUser.IsStaff, expectedIsStaff)
+}
+
+func TestUserResourcePasswordRequiresReplace(t *testing.T) {
+	ctx := context.Background()
+	schemaResp := &resource.SchemaResponse{}
+	userResource{}.Schema(ctx, resource.SchemaRequest{}, schemaResp)
+	modifier := schemaResp.Schema.Attributes["password"].(schema.StringAttribute).PlanModifiers[0]
+
+	// An update plan: both the prior state and the plan exist.
+	raw := tftypes.NewValue(tftypes.String, "object")
+	for _, tc := range []struct {
+		name        string
+		state, plan types.String
+		want        bool
+		warnings    int
+	}{
+		{"changed", types.StringValue("old"), types.StringValue("new"), true, 0},
+		{"unchanged", types.StringValue("old"), types.StringValue("old"), false, 0},
+		{"imported user gains a password", types.StringNull(), types.StringValue("new"), false, 1},
+		{"password removed", types.StringValue("old"), types.StringNull(), false, 0},
+	} {
+		req := planmodifier.StringRequest{
+			State:      tfsdk.State{Raw: raw},
+			Plan:       tfsdk.Plan{Raw: raw},
+			StateValue: tc.state,
+			PlanValue:  tc.plan,
+		}
+		resp := &planmodifier.StringResponse{PlanValue: tc.plan}
+		modifier.PlanModifyString(ctx, req, resp)
+		assert.Equal(t, resp.RequiresReplace, tc.want, tc.name)
+		assert.Equal(t, resp.Diagnostics.WarningsCount(), tc.warnings, tc.name)
+		assert.Equal(t, resp.Diagnostics.ErrorsCount(), 0, tc.name)
+	}
 }
