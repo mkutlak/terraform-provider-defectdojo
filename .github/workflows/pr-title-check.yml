@@ -10,6 +10,7 @@ permissions:
 jobs:
   check-title:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
@@ -27,3 +28,29 @@ jobs:
           requireScope: false
           subjectPattern: ^.+$
           subjectPatternError: "PR title must not be empty after the type prefix"
+
+  # Rebase-merge puts every commit on master, and release-please reads each one.
+  check-commits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check every commit subject
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          bad=$(git log --format=%s "origin/$BASE_REF..HEAD" \
+            | grep -vE '^(feat|fix|chore|docs|ci|refactor|perf|test)(\([^)]+\))?!?: .+' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::These commit subjects are not conventional commits:"
+            # A subject can hold workflow command text, so the runner must not parse it.
+            token=$(openssl rand -hex 16)
+            echo "::stop-commands::$token"
+            printf '%s\n' "$bad"
+            echo "::$token::"
+            exit 1
+          fi
