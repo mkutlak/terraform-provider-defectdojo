@@ -241,7 +241,6 @@ func (ddr *engagementDefectdojoResource) createApiCall(ctx context.Context, clie
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		ddr.Engagement = *apiResp.JSON201
 	}
@@ -254,7 +253,6 @@ func (ddr *engagementDefectdojoResource) readApiCall(ctx context.Context, client
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Engagement = *apiResp.JSON200
 	}
@@ -268,7 +266,6 @@ func (ddr *engagementDefectdojoResource) updateApiCall(ctx context.Context, clie
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.Engagement = *apiResp.JSON200
 	}
@@ -281,7 +278,6 @@ func (ddr *engagementDefectdojoResource) deleteApiCall(ctx context.Context, clie
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 

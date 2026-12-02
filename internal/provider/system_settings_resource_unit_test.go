@@ -2,6 +2,8 @@ package provider
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -19,6 +21,44 @@ import (
 // compile-time assertion: systemSettingsDefectdojoResource must implement
 // singletonAdopter for the engine's Create/Delete adoption path to activate.
 var _ singletonAdopter = &systemSettingsDefectdojoResource{}
+
+// A 200 list response can hold secrets, so adoptApiCall returns no body with its errors.
+func TestSystemSettingsAdoptApiCall(t *testing.T) {
+	for _, tc := range []struct {
+		name, body string
+		status     int
+		wantErr    bool
+		wantBody   string
+	}{
+		{"one row", `{"count": 1, "results": [{"id": 7, "slack_token": "secret"}]}`, 200, false, ""},
+		{"no row", `{"count": 0, "results": [], "slack_token": "secret"}`, 200, true, ""},
+		{"forbidden", `{"detail": "no permission"}`, 403, false, `{"detail": "no permission"}`},
+	} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(tc.status)
+			_, _ = w.Write([]byte(tc.body))
+		}))
+		client, err := dd.NewClientWithResponses(srv.URL)
+		assert.NilError(t, err)
+
+		ddr := &systemSettingsDefectdojoResource{}
+		id, status, body, err := ddr.adoptApiCall(context.Background(), client)
+		srv.Close()
+
+		assert.Equal(t, err != nil, tc.wantErr, tc.name)
+		if tc.wantErr {
+			assert.Equal(t, len(body), 0, tc.name)
+			continue
+		}
+		assert.Equal(t, status, tc.status, tc.name)
+		if tc.status == 200 {
+			assert.Equal(t, id, 7, tc.name)
+		} else {
+			assert.Equal(t, string(body), tc.wantBody, tc.name)
+		}
+	}
+}
 
 func TestSystemSettingsResourcePopulate(t *testing.T) {
 	expectedId := 501

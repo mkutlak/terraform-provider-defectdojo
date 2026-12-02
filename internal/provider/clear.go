@@ -66,7 +66,6 @@ func sendClearPatch(ctx context.Context, patch partialUpdateFunc, typeName strin
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", httpResp.Status, respBody))
 	return httpResp.StatusCode, respBody, nil
 }
 

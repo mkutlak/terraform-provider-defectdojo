@@ -237,7 +237,6 @@ func (ddr *notificationsDefectdojoResource) createApiCall(ctx context.Context, c
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %d: %s", httpResp.StatusCode, body))
 	if httpResp.StatusCode == 201 {
 		if err := json.Unmarshal(body, &ddr.notificationsModel); err != nil {
 			return httpResp.StatusCode, body, err
@@ -258,7 +257,6 @@ func (ddr *notificationsDefectdojoResource) readApiCall(ctx context.Context, cli
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %d: %s", httpResp.StatusCode, body))
 	if httpResp.StatusCode == 200 {
 		if err := json.Unmarshal(body, &ddr.notificationsModel); err != nil {
 			return httpResp.StatusCode, body, err
@@ -283,7 +281,6 @@ func (ddr *notificationsDefectdojoResource) updateApiCall(ctx context.Context, c
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %d: %s", httpResp.StatusCode, body))
 	if httpResp.StatusCode == 200 {
 		if err := json.Unmarshal(body, &ddr.notificationsModel); err != nil {
 			return httpResp.StatusCode, body, err
@@ -303,7 +300,6 @@ func (ddr *notificationsDefectdojoResource) deleteApiCall(ctx context.Context, c
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %d: %s", httpResp.StatusCode, body))
 	return httpResp.StatusCode, body, nil
 }
 

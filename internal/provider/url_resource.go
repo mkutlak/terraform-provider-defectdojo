@@ -156,7 +156,6 @@ func (ddr *urlDefectdojoResource) createApiCall(ctx context.Context, client *dd.
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON201 != nil {
 		ddr.URL = *apiResp.JSON201
 	}
@@ -170,7 +169,6 @@ func (ddr *urlDefectdojoResource) readApiCall(ctx context.Context, client *dd.Cl
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.URL = *apiResp.JSON200
 	}
@@ -185,7 +183,6 @@ func (ddr *urlDefectdojoResource) updateApiCall(ctx context.Context, client *dd.
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	if apiResp.JSON200 != nil {
 		ddr.URL = *apiResp.JSON200
 	}
@@ -198,7 +195,6 @@ func (ddr *urlDefectdojoResource) deleteApiCall(ctx context.Context, client *dd.
 	if err != nil {
 		return 0, nil, err
 	}
-	tflog.Info(ctx, fmt.Sprintf("response %s: %s", apiResp.Status(), apiResp.Body))
 	return apiResp.StatusCode(), apiResp.Body, nil
 }
 
