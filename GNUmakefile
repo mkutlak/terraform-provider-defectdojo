@@ -7,6 +7,9 @@ export DD_VERSION
 DD_PORT ?= 8080
 export DD_PORT
 
+# go.mod pins golang.org/x/tools, so goimports and modernize do not change between runs.
+X_TOOLS_VERSION = $(shell go list -m -f '{{.Version}}' golang.org/x/tools)
+
 # Run acceptance tests
 .PHONY: testacc
 testacc:
@@ -41,11 +44,11 @@ fmtcheck:
 # Apply modern Go idiom fixes (excludes the generated internal/ddclient package)
 .PHONY: modernize modernize-check
 modernize:
-	go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@latest -fix -test $$(go list ./... | grep -v '/internal/ddclient')
+	go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@$(X_TOOLS_VERSION) -fix -test $$(go list ./... | grep -v '/internal/ddclient')
 
 # Report modernization opportunities without changing files
 modernize-check:
-	go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@latest -test $$(go list ./... | grep -v '/internal/ddclient')
+	go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@$(X_TOOLS_VERSION) -test $$(go list ./... | grep -v '/internal/ddclient')
 
 # Start local DefectDojo for acceptance tests
 .PHONY: dd-up dd-wait dd-down dd-logs
@@ -114,10 +117,13 @@ dd-spec:
 #      step 4 removes the constants of time types.
 #   4. Remove const blocks and Valid() methods for enum types aliased to
 #      time.Time / openapi_types.Date (Go cannot have constants of those types).
-#   5. goimports -w.
+#   5. goimports -w, with the golang.org/x/tools version from go.mod.
+#   6. Write the DefectDojo version and the spec checksum to internal/ddclient/SPEC.
 # All steps are idempotent.
 
 DDCLIENT_GEN := internal/ddclient/client.gen.go
+# Records the DefectDojo version and the checksum of the spec behind the committed client.
+DDCLIENT_SPEC := internal/ddclient/SPEC
 OAPI_CODEGEN_VERSION = $(shell go list -m -f '{{.Version}}' github.com/oapi-codegen/oapi-codegen/v2)
 
 # Python program for step 2. It edits the spec copy in place.
@@ -169,12 +175,11 @@ regen-client:
 		-generate types,client,skip-fmt -package ddclient -o $(DDCLIENT_GEN) defect_dojo.json
 	awk "$$DDCLIENT_STRIP_AWK" $(DDCLIENT_GEN) $(DDCLIENT_GEN) > $(DDCLIENT_GEN).tmp
 	mv -f $(DDCLIENT_GEN).tmp $(DDCLIENT_GEN)
-	@if command -v goimports >/dev/null 2>&1; then \
-		goimports -w $(DDCLIENT_GEN); \
-	else \
-		go run golang.org/x/tools/cmd/goimports@latest -w $(DDCLIENT_GEN); \
-	fi
+	go run golang.org/x/tools/cmd/goimports@$(X_TOOLS_VERSION) -w $(DDCLIENT_GEN)
 	go build ./internal/ddclient/
+	@printf 'DefectDojo %s\nsha256 %s\n' "$(DD_VERSION)" \
+		"$$(python3 -I -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' openapi-specs/$(DD_VERSION)/defect_dojo.json)" \
+		> $(DDCLIENT_SPEC)
 	@echo "Regenerated $(DDCLIENT_GEN) from DefectDojo $(DD_VERSION) spec"
 
 # Run version compatibility checks (spec collection only)
