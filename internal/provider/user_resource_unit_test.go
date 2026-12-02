@@ -3,6 +3,8 @@ package provider
 import (
 	"context"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -135,4 +137,26 @@ func TestUserResourcePasswordRequiresReplace(t *testing.T) {
 		assert.Equal(t, resp.Diagnostics.WarningsCount(), tc.warnings, tc.name)
 		assert.Equal(t, resp.Diagnostics.ErrorsCount(), 0, tc.name)
 	}
+}
+
+// The users list filter on username matches substrings, so "admin" also finds "admin-2" and the exact user can be on a later page.
+func TestUserDataProviderListByNameReadsEveryPage(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		assert.Equal(t, req.URL.Query().Get("username"), "admin")
+
+		page := `{"count": 2, "next": "next", "results": [{"id": 2, "username": "admin-2"}]}`
+		if req.URL.Query().Get("offset") == "1" {
+			page = `{"count": 2, "results": [{"id": 1, "username": "admin"}]}`
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(page))
+	}))
+	defer srv.Close()
+
+	client, err := dd.NewClientWithResponses(srv.URL)
+	assert.NilError(t, err)
+
+	data := &userResourceData{}
+	assert.NilError(t, userDataProvider{}.listByName(context.Background(), client, "admin", data))
+	assert.Equal(t, data.Id.ValueString(), "1")
 }

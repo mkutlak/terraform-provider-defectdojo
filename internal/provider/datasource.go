@@ -16,6 +16,22 @@ type nameFilterable interface {
 	listByName(ctx context.Context, client *dd.ClientWithResponses, name string, data terraformResourceData) error
 }
 
+// listAllPages calls fetch with the offset of each page and collects the results.
+// It stops when fetch reports no next page. DefectDojo list endpoints return 25 results per page.
+func listAllPages[T any](fetch func(offset int) ([]T, bool, error)) ([]T, error) {
+	var all []T
+	for {
+		page, hasNext, err := fetch(len(all))
+		if err != nil {
+			return nil, err
+		}
+		all = append(all, page...)
+		if !hasNext || len(page) == 0 {
+			return all, nil
+		}
+	}
+}
+
 type terraformDatasource struct {
 	client *dd.ClientWithResponses
 	dataProvider
