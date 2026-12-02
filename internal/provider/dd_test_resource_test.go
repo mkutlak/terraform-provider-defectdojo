@@ -6,6 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
@@ -20,7 +21,7 @@ func TestAccDDTestResource(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Create and Read testing
 			{
-				Config: testAccDDTestResourceConfig(name, "Test Title"),
+				Config: testAccDDTestResourceConfig(name, "Test Title", "test_engagement"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_test.test", tfjsonpath.New("title"), knownvalue.StringExact("Test Title")),
 					statecheck.ExpectKnownValue("defectdojo_test.test", tfjsonpath.New("test_type"), knownvalue.Int64Exact(1)),
@@ -37,16 +38,26 @@ func TestAccDDTestResource(t *testing.T) {
 			},
 			// Update and Read testing
 			{
-				Config: testAccDDTestResourceConfig(name, "Updated Test Title"),
+				Config: testAccDDTestResourceConfig(name, "Updated Test Title", "test_engagement"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_test.test", tfjsonpath.New("title"), knownvalue.StringExact("Updated Test Title")),
 				},
+			},
+			// The Test update request has no engagement field.
+			{
+				Config: testAccDDTestResourceConfig(name, "Updated Test Title", "other_engagement"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("defectdojo_test.test", plancheck.ResourceActionReplace),
+					},
+				},
+				Check: resource.TestCheckResourceAttrPair("defectdojo_test.test", "engagement", "defectdojo_engagement.other_engagement", "id"),
 			},
 		},
 	})
 }
 
-func testAccDDTestResourceConfig(name, title string) string {
+func testAccDDTestResourceConfig(name, title, engagement string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_product" "test_product" {
@@ -60,14 +71,20 @@ resource "defectdojo_engagement" "test_engagement" {
   target_end   = "2025-12-31"
   name         = %[1]q
 }
+resource "defectdojo_engagement" "other_engagement" {
+  product      = defectdojo_product.test_product.id
+  target_start = "2025-01-01"
+  target_end   = "2025-12-31"
+  name         = "%[1]s-other"
+}
 resource "defectdojo_test" "test" {
   test_type    = 1
-  engagement   = defectdojo_engagement.test_engagement.id
+  engagement   = defectdojo_engagement.%[3]s.id
   target_start = "2025-01-01T10:00:00Z"
   target_end   = "2025-01-01T18:00:00Z"
   title        = %[2]q
 }
-`, name, title)
+`, name, title, engagement)
 }
 
 // TestAccDDTestResourceDateOnlyTargets covers GitHub issue #23:
