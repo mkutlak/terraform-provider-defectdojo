@@ -20,7 +20,7 @@ func TestAccFindingTemplateResource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccFindingTemplateResourceConfig(name),
+				Config: testAccFindingTemplateResourceConfig(name, `description = "A test finding template description"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_finding_template.test", tfjsonpath.New("title"), knownvalue.StringExact(name)),
 					statecheck.ExpectKnownValue("defectdojo_finding_template.test", tfjsonpath.New("severity"), knownvalue.StringExact("High")),
@@ -32,22 +32,29 @@ func TestAccFindingTemplateResource(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccFindingTemplateResourceConfig(updatedName),
+				Config: testAccFindingTemplateResourceConfig(updatedName, `description = "A test finding template description"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_finding_template.test", tfjsonpath.New("title"), knownvalue.StringExact(updatedName)),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccFindingTemplateResourceConfig(updatedName, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_finding_template.test", tfjsonpath.New("description"), knownvalue.Null()),
 				},
 			},
 		},
 	})
 }
 
-func testAccFindingTemplateResourceConfig(title string) string {
+func testAccFindingTemplateResourceConfig(title, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_finding_template" "test" {
-  title       = %[1]q
-  severity    = "High"
-  description = "A test finding template description"
+  title    = %[1]q
+  severity = "High"
+  %[2]s
 }
-`, title)
+`, title, extra)
 }

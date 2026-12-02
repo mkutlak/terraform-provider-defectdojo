@@ -50,15 +50,23 @@ func TestAccEngagementPresetResource(t *testing.T) {
 			},
 			// Update and Read testing
 			{
-				Config: testAccEngagementPresetResourceConfig(name, "Test Preset Title"),
+				Config: testAccEngagementPresetResourceConfig(name, "Test Preset Title", ""),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_engagement_preset.test", tfjsonpath.New("title"), knownvalue.StringExact("Test Preset Title")),
 				},
 			},
 			{
-				Config: testAccEngagementPresetResourceConfig(name, updatedTitle),
+				Config: testAccEngagementPresetResourceConfig(name, updatedTitle, `notes = "Set up the test environment first"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_engagement_preset.test", tfjsonpath.New("title"), knownvalue.StringExact(updatedTitle)),
+					statecheck.ExpectKnownValue("defectdojo_engagement_preset.test", tfjsonpath.New("notes"), knownvalue.StringExact("Set up the test environment first")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccEngagementPresetResourceConfig(name, updatedTitle, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_engagement_preset.test", tfjsonpath.New("notes"), knownvalue.Null()),
 				},
 			},
 		},
@@ -80,7 +88,7 @@ resource "defectdojo_engagement_preset" "test" {
 `, productName)
 }
 
-func testAccEngagementPresetResourceConfig(productName, title string) string {
+func testAccEngagementPresetResourceConfig(productName, title, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_product" "test_product" {
@@ -92,6 +100,7 @@ resource "defectdojo_engagement_preset" "test" {
   product = defectdojo_product.test_product.id
   title   = %[2]q
   scope   = "All endpoints"
+  %[3]s
 }
-`, productName, title)
+`, productName, title, extra)
 }

@@ -19,7 +19,7 @@ func TestAccToolConfigurationDataSource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccToolConfigurationResourceConfig(name) + `
+				Config: testAccToolConfigurationResourceConfig(name, "") + `
 data "defectdojo_tool_configuration" "test" {
   id = defectdojo_tool_configuration.test.id
 }

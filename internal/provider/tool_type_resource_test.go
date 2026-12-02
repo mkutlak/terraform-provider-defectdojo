@@ -20,7 +20,7 @@ func TestAccToolTypeResource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccToolTypeResourceConfig(name),
+				Config: testAccToolTypeResourceConfig(name, ""),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_tool_type.test", tfjsonpath.New("name"), knownvalue.StringExact(name)),
 				},
@@ -31,20 +31,29 @@ func TestAccToolTypeResource(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: testAccToolTypeResourceConfig(updatedName),
+				Config: testAccToolTypeResourceConfig(updatedName, `description = "Tool type for acceptance tests"`),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_tool_type.test", tfjsonpath.New("name"), knownvalue.StringExact(updatedName)),
+					statecheck.ExpectKnownValue("defectdojo_tool_type.test", tfjsonpath.New("description"), knownvalue.StringExact("Tool type for acceptance tests")),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccToolTypeResourceConfig(updatedName, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_tool_type.test", tfjsonpath.New("description"), knownvalue.Null()),
 				},
 			},
 		},
 	})
 }
 
-func testAccToolTypeResourceConfig(name string) string {
+func testAccToolTypeResourceConfig(name, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_tool_type" "test" {
   name = %[1]q
+  %[2]s
 }
-`, name)
+`, name, extra)
 }

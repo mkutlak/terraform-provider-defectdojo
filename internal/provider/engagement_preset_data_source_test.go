@@ -19,7 +19,7 @@ func TestAccEngagementPresetDataSource(t *testing.T) {
 		CheckDestroy:             testAccCheckDestroyed,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccEngagementPresetResourceConfig(name, "Test Preset Title") + `
+				Config: testAccEngagementPresetResourceConfig(name, "Test Preset Title", "") + `
 data "defectdojo_engagement_preset" "test" {
   id = defectdojo_engagement_preset.test.id
 }

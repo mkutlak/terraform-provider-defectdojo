@@ -42,7 +42,8 @@ func TestAccJiraProductConfigurationResource(t *testing.T) {
 			},
 			// Update and Read testing
 			{
-				Config: testAccJiraProductConfigurationResourceUpdateConfig(name, newjirakey),
+				Config: testAccJiraProductConfigurationResourceUpdateConfig(name, newjirakey, "jira_instance_id = defectdojo_jira_instance.test.id"),
+				Check:  resource.TestCheckResourceAttrPair("defectdojo_jira_product_configuration.test", "jira_instance_id", "defectdojo_jira_instance.test", "id"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("project_key"), knownvalue.StringExact(newjirakey)),
 					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("issue_template_dir"), knownvalue.StringExact("some/dir")),
@@ -51,6 +52,13 @@ func TestAccJiraProductConfigurationResource(t *testing.T) {
 					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("push_notes"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("product_jira_sla_notification"), knownvalue.Bool(true)),
 					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("risk_acceptance_expiration_notification"), knownvalue.Bool(true)),
+				},
+			},
+			// Removing an attribute from the configuration clears it in DefectDojo.
+			{
+				Config: testAccJiraProductConfigurationResourceUpdateConfig(name, newjirakey, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("defectdojo_jira_product_configuration.test", tfjsonpath.New("jira_instance_id"), knownvalue.Null()),
 				},
 			},
 			// Delete testing automatically occurs in TestCase
@@ -137,13 +145,27 @@ resource "defectdojo_jira_product_configuration" "test" {
 `, productname, name)
 }
 
-func testAccJiraProductConfigurationResourceUpdateConfig(productname string, name string) string {
+func testAccJiraProductConfigurationResourceUpdateConfig(productname string, name string, extra string) string {
 	return fmt.Sprintf(`
 provider "defectdojo" {}
 resource "defectdojo_product" "test" {
   name = %[1]q
 	description = "test"
   product_type_id = 1
+}
+resource "defectdojo_jira_instance" "test" {
+  url                       = "https://jira.example.com"
+  username                  = "testuser"
+  password                  = "testpassword"
+  configuration_name        = %[1]q
+  epic_name_id              = 10001
+  open_status_key           = 11
+  close_status_key          = 21
+  info_mapping_severity     = "Trivial"
+  low_mapping_severity      = "Minor"
+  medium_mapping_severity   = "Major"
+  high_mapping_severity     = "Critical"
+  critical_mapping_severity = "Blocker"
 }
 resource "defectdojo_jira_product_configuration" "test" {
   product_id = defectdojo_product.test.id
@@ -154,6 +176,7 @@ resource "defectdojo_jira_product_configuration" "test" {
   push_notes = true
   product_jira_sla_notification = true
   risk_acceptance_expiration_notification = true
+  %[3]s
 }
-`, productname, name)
+`, productname, name, extra)
 }
