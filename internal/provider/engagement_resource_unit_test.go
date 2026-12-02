@@ -256,13 +256,14 @@ func TestEngagementResource__defectdojoResource(t *testing.T) {
 	expectedTracker := "https://jira.example.com/browse/PROJ-1"
 
 	resourceData := engagementResourceData{
-		Product:     types.Int64Value(int64(expectedProduct)),
-		Name:        types.StringValue(expectedName),
-		TargetStart: types.StringValue("2025-01-01"),
-		TargetEnd:   types.StringValue("2025-12-31"),
-		Version:     types.StringValue(expectedVersion),
-		ThreatModel: types.BoolValue(expectedThreatModel),
-		Tracker:     types.StringValue(expectedTracker),
+		Product:        types.Int64Value(int64(expectedProduct)),
+		Name:           types.StringValue(expectedName),
+		TargetStart:    types.StringValue("2025-01-01"),
+		TargetEnd:      types.StringValue("2025-12-31"),
+		Version:        types.StringValue(expectedVersion),
+		ThreatModel:    types.BoolValue(expectedThreatModel),
+		Tracker:        types.StringValue(expectedTracker),
+		FirstContacted: types.StringValue("2025-02-01"),
 	}
 
 	ddRes := resourceData.defectdojoResource()
@@ -276,6 +277,8 @@ func TestEngagementResource__defectdojoResource(t *testing.T) {
 	assert.Equal(t, ddEng.TargetEnd.Format("2006-01-02"), "2025-12-31")
 	assert.Equal(t, *ddEng.Version, expectedVersion)
 	assert.Equal(t, *ddEng.ThreatModel, expectedThreatModel)
+	assert.Assert(t, ddEng.FirstContacted != nil)
+	assert.Equal(t, ddEng.FirstContacted.Format("2006-01-02"), "2025-02-01")
 
 	// Tracker is an oapi-codegen oneOf-string wrapper as of DefectDojo 3.2
 	// (see isOapiUnionStringType in resource.go); confirm the write path sets
