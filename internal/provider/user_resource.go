@@ -208,17 +208,25 @@ func (r userDataProvider) nameFromData(data terraformResourceData) (string, bool
 }
 
 func (r userDataProvider) listByName(ctx context.Context, client *dd.ClientWithResponses, name string, data terraformResourceData) error {
-	apiResp, err := client.UsersListWithResponse(ctx, &dd.UsersListParams{
-		Username: &name,
+	// The username filter matches substrings, so the exact user can be on any page.
+	users, err := listAllPages(func(offset int) ([]dd.User, bool, error) {
+		apiResp, err := client.UsersListWithResponse(ctx, &dd.UsersListParams{
+			Username: &name,
+			Offset:   &offset,
+		})
+		if err != nil {
+			return nil, false, fmt.Errorf("error listing users: %w", err)
+		}
+		if apiResp.StatusCode() != 200 || apiResp.JSON200 == nil {
+			return nil, false, fmt.Errorf("unexpected API response: status %d, body: %s", apiResp.StatusCode(), string(apiResp.Body))
+		}
+		return apiResp.JSON200.Results, apiResp.JSON200.Next != nil, nil
 	})
 	if err != nil {
-		return fmt.Errorf("error listing users: %w", err)
-	}
-	if apiResp.StatusCode() != 200 || apiResp.JSON200 == nil {
-		return fmt.Errorf("unexpected API response: status %d, body: %s", apiResp.StatusCode(), string(apiResp.Body))
+		return err
 	}
 	var matched []dd.User
-	for _, u := range apiResp.JSON200.Results {
+	for _, u := range users {
 		if strings.EqualFold(u.Username, name) {
 			matched = append(matched, u)
 		}
