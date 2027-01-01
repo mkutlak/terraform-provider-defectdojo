@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/terraform-plugin-log v0.11.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
 	github.com/oapi-codegen/oapi-codegen/v2 v2.9.0
-	github.com/oapi-codegen/runtime v1.9.1
+	github.com/oapi-codegen/runtime v1.10.0
 	go.yaml.in/yaml/v3 v3.0.6
 	gotest.tools/v3 v3.5.2
 )
